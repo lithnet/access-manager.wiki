@@ -16,7 +16,7 @@ Finally, the AMS service, through it's access request and authorization process,
 # JIT access group creation
 You can use AMS to automatically create a JIT group for every computer in a given OU. Note this doesn't have to be done by AMS if you have another tool you wish to use to create groups.
 
-Select `Enable automatic JIT group creation` and press the `Add...` button to create a new mapping
+Select `Enable automatic JIT group creation` and press the `Add...` button to create a new mapping. Once the mapping has been created, use the `Delegate permission...` button to generate a script that grants AMS the rights it needs to manage the JIT groups.
 
 ## JIT group mapping
 
