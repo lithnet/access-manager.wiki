@@ -3,7 +3,7 @@
 
 ## Service
 ### Service account
-Specifies the service account that runs the Access Manager Service application. Use a group-managed service account whereever possible.
+Specifies the service account that runs the Access Manager Service application. Use a group-managed service account where ever possible.
 
 ### Service status
 Indicates the run state of the Lithnet Access Manager windows service.

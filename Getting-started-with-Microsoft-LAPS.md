@@ -32,7 +32,6 @@ From the `Authorization` page, select `Add...` to create a new target. Select th
 
 Note that Microsoft LAPS does not support storing a LAPS history, so granting that permission will not have any effect.
 
-You can optionally choose to expire the local admin password a period of time after it has been accessed. This will cause the LAPS agent to generate a new password _after_ its next checkin time. It may be up to 90 minutes after the time you specify.
+You can optionally choose to expire the local admin password a period of time after it has been accessed. This will cause the LAPS agent to generate a new password _after_ its next check-in time. It may be up to 90 minutes after the time you specify.
 
 If you'd like to be notified when someone accesses a LAPS password, select the  notification channels you'd like to send to for success and failure events.
-
