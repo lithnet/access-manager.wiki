@@ -13,6 +13,11 @@ AMS does need specific rights depending on how you plan to use it. For example, 
 
 Resist the temptation to add the AMS service account to groups such as domain admins. It doesn't need those rights, no service ever does. If you are having access issues, raise an issue on github and we'll be happy to troubleshoot and help you resolve the problem.
 
+### User interface warnings
+We do take these recommendations seriously, and as such, the UI will alert you in the event of a change of configuration
+
+![](images/delegation-warning.png)
+
 ### Create a group-managed service account
 ```powershell
 # Create-GroupManagedServiceAccount
