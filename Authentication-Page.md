@@ -3,18 +3,22 @@ The Access Manager web service allows you to choose one of several different typ
 
 Access Manager supports modern identity providers such as Azure AD and Okta out of the box.
 
-## Open-ID connect
-OpenID Connect is the preferred authentication provider. Coupled with a modern IDP like Azure AD or Okta, you can provide strong authentication to your application, backed up by multi-factor authentication. See the guides for setting up Access Manager to work with [Azure AD](Setup-Azure-AD) or [Okta](Setup-Okta).
+## OpenID connect
+OpenID Connect is the preferred authentication provider. Coupled with a modern IDP like Azure AD or Okta, you can provide strong authentication to your application, backed up by multi-factor authentication. See the guides for setting up Access Manager to work with [Azure AD](Setting-up-authentication-with-Azure-AD) or [Okta](Setting-up-authentication-with-Okta).
+
+Using OpenID Connect requires that your identity provider pass a `upn` claim containing the on-premises Active Directory UPN on your users.
 
 ![](images/ui-page-authentication-oidc.png)
 
 ## WS-Federation
-WS-Federation can be used to delegate the authentication process to an on-prem ADFS or similar product. Read the [setup guide](Setup-ADFS) for configuring Access Manager to work with ADFS.
+WS-Federation can be used to delegate the authentication process to an on-prem ADFS or similar product. Read the [setup guide](Setting-up-authentication-with-ADFS) for configuring Access Manager to work with ADFS.
+
+Using WS-Federation requires that your identity provider pass a `upn` claim containing the on-premises Active Directory UPN on your users.
 
 ## Smart-card or other certificate
 Certificate-based authentication is provided by Access Manager, with the optional support for requiring smart-card authentication.
 
-Certificates must have a `Subject Alternative Name` that contains a `principal name` attribute, which specifies the user's UPN. 
+Certificates must have a `Subject Alternative Name` that contains a `principal name` attribute, which specifies the user's UPN as found in Active Directory. 
 
 ![](images/ui-page-authentication-smartcard.png)
 
@@ -44,7 +48,6 @@ Select one of the following authentication options
 - NTLM: Use NTLM authentication only
 - Negotiate: Use kerberos if possible, otherwise fall back to NTLM
 - Kerberos : Use Kerberos only.
-
 
 ## Sign-in restrictions
 Specify the users and groups that should be allowed to log into this service, or leave the field blank to allow anyone who successfully authenticates to login
