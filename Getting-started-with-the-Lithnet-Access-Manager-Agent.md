@@ -1,6 +1,6 @@
 Managing passwords with the Lithnet Access Manager Agent (AMA) provides several features that are not available with the Microsoft LAPS agent.
 
-Firstly, local admin passwords are always encrypted in the directory using a public/private key pair. Encryption using the AMA is not optional. Passwords are encrypted using AES-GCM (256-bit), and the unique encryption key is encrypted using a 4096-bit RSA public key. The RSA private key is kept locally on the AMS server only.
+Firstly, local admin passwords are always encrypted in the directory using a public/private key pair. Encryption using the AMA is not optional. Passwords are encrypted using AES-CBC-256, and the unique encryption key is encrypted using a 4096-bit RSA public key. The RSA private key is kept locally on the AMS server only.
 
 The AMA can also keep a history of local admin passwords, which is useful in the event that you rollback a VM snapshot, or restore a server from a backup. You can configure how many days you retain historical passwords for.
 
@@ -44,7 +44,7 @@ Repeat the process for any additional forests you want to deploy the agent to.
 
 ## Step 5: Deploy the Access Manager Agent
 
-Download the Access Manager Agent and deploy it to the computers in your environment. The agent requires .NET Core Desktop runtime 3.1 or higher. You'll need to deploy the runtime separately, or you can install the package that has the runtime built-in. Note that if you choose the version with the runtime built-in, you'll need to download and install new versions of the package if there are dot net core security fixes released. 
+Download the Access Manager Agent and deploy it to the computers in your environment. The agent requires .NET Framework 4.7.2 or higher to be installed on the machine in advance of the agent being installed.
 
 ## Step 6: Configure the Access Manager Agent group policy
 
