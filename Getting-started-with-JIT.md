@@ -1,52 +1,69 @@
-Managing passwords with the Lithnet Access Manager Agent (AMA) provides several features that are not available with the Microsoft LAPS agent.
+Lithnet Access Manager supports granting administrative access to computers using a simple just-in-time access model. Rather than having administrators permanently a member of each computer's local administrator group, they can use Access Manager to grant themselves administrative access on a temporary as-needed basis.
 
-Firstly, local admin passwords are always encrypted in the directory using a public/private key pair. Encryption using the AMA is not optional. Passwords are encrypted using AES-CBC-256, and the unique encryption key is encrypted using a 4096-bit RSA public key. The RSA private key is kept locally on the AMS server only.
+By removing all permanent administrators from your computers, you increase the difficulty of a successful lateral-movement based attack. 
 
-The AMA can also keep a history of local admin passwords, which is useful in the event that you rollback a VM snapshot, or restore a server from a backup. You can configure how many days you retain historical passwords for.
+At a high level, in order to enable just-in-time access, the following tasks need to be completed.
 
-## Step 1: Deploy the Access Manager Agent schema
+1. An empty AD group is created for each computer. This is the group used to grant JIT access. 
+2. Those groups are each added to the local administrators group of their corresponding computer
+3. All members except for the built-in administrator account and the JIT group are removed from the local administrators group
+4. The members who were removed are then granted access through an Access Manager authorization rule.
 
-The use of the Access Manager Agent requires schema extensions to be deployed to the Active Directory. The schema extensions add the following attributes to the `computer` object class
+## Step 1: Prepare the Active Directory
+Access Manger's JIT functionality works with any version of Active Directory from Windows Server 2003 and above, but the underlying mechanism used depends on the forest functional level.
 
-- lithnetAdminPassword
-- lithnetAdminPasswordHistory
-- lithnetAdminPasswordExpiry
+### Windows Server 2012 forest functional level and below
+When interacting with Active Directory forests with a functional level at or below Windows Server 2012, Access Manager uses a mechanism called [dynamic objects](https://docs.microsoft.com/en-us/windows/win32/ad/dynamic-objects). A dynamic object is a directory object with a time-to-live value defined at creation time. When the time-to-live period expires, the dynamic object automatically disappears. 
 
-It will also add a new object class called `lithnetAccessManagerConfig` for storing the public key of the encryption certificate. The encryption certificate is always stored in the configuration context of the root domain at `CN=AccessManagerConfig,CN=Lithnet,CN=Services,CN=Configuration,DC=X`
+When a user is granted JIT access to a computer, Access Manager creates a new, temporary dynamic group, that is set to be deleted when the configured access period expires. The requestor is added to the dynamic group, and that dynamic group is added to the JIT group for the computer. When the dynamic object is deleted, the group membership is automatically removed.
 
-From the `Active Directory` tab in the configuration tool, select a forest, and click `Deploy schema` to open a schema deployment script, pre-configured for that forest. Copy this script and run it as a member of the `Schema admins` group. Repeat the process for any additional forests where you need to deploy the Access Manager Agent.
+`User (member of) -> Temporary dynamic group (member of) -> JIT group`
 
-![](images/ui-page-activedirectory.png)
+If you are operating at this forest functional level, you must create an OU in your directory where AMS can create the dynamic group objects. From the [JIT Access Page](Jit-Access-Page), select your forest, click `Set Dynamic Group OU` button. Choose an OU in your directory. Once you have done that, use the `Delegate dynamic group permission` script to grant the AMS service account rights to create groups in this OU.
 
-Once the schema is deployed, click the `refresh schema` button to check and validate that the schema has been deployed.
+![](images/ui-page-jitaccess-jitmode.png)
 
-## Step 2: Configure domain groups
+### Windows Server 2016 forest functional level and above
+In Active Directory forests with a Windows 2016 or higher forest functional levels can take advantage of a new feature called time-based membership. This has several advantages over the dynamic group model. In this model, when a user is granted JIT access to a computer, Access Manager adds the user directly to the JIT group, but it can tell Active Directory that the group membership itself is time-limited. The user is added to the group with a time-to-live value, and after that time, the user is automatically removed from the group by Active Directory. 
 
-From the `Active Directory` tab, check that the AMS service account is a member of the `Windows Authorization Access Group` and `Access Control Assistance Operators` built-in groups within each domain. This is required for the AMS service account to be able to calculate access permissions for users and computers within these domains.
+`User (time-limited member of) -> Jit group`
 
-You may need to restart the service to pick up the new group membership in the local domain.
+Unlike in pre-2016 forest functional levels, this mechanism doesn't require creating dynamic groups.
 
-## Step 3: Delegate Access Manager Agent permissions
-![](images/ui-page-localadminpasswords.png)
+Time-based membership is part of the [Privileged Access Management optional forest feature](https://docs.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/d079eee8-1bac-4b03-86e4-506a21450905) and must be explicitly enabled. 
 
-From the `Local admin passwords` page, click on `Delegate Lithnet AMA Permissions` to see a pre-built script for delegating the appropriate permissions. Simply change the `ou` variable to the full DN on of the container than contains the computers you want to be able to access with AMS.
+You can use the `Enable PAM feature in forest` script to enable this feature in your forest. 
 
-Copy this script, and run it with an account that has either domain admin rights, or delegated control of the specified container.
+If you do not wish to enable the PAM feature, you can follow the steps above to simply enable dynamic group support, as if it was a down-level forest.
 
-This script will grant permission for computer objects to update their own `lithnetAdminPassword` attributes, as well as grant the service account permission to read these attributes.
+## Step 2: Creating the JIT groups
+Best practice for JIT is that each computer that you want to enable JIT for, has a dedicated JIT group created for it in AD. The Access Manager Service contains a feature that allows you to automatically create a JIT group for each computer.
 
-## Step 4: Configure encryption
-On the `Local admin passwords` page, select a forest from the drop down list in the `encryption` section, and select `Generate new...` to create a new encryption certificate. This will generate a certificate for this forest, storing the private key in the 'personal' certificate store of the service. Click `Publish...` to generate a deployment script that will publish this certificate in the directory. Run the script as a domain admin of the root domain in the forest.
+![](images/ui-page-jitaccess-groupcreation.png)
 
-Click on `View Certificate` and export a backup of the certificate and store it somewhere very safe. This certificate can decrypt all passwords in this forest, so it is important that you keep it secure and have a backup. There is no way to decrypt the local admin passwords if you loose this certificate.  
+From the [Jit Access](Jit-Access-Page) page, you can enable automatic JIT group creation. Click `Add` to create a new mapping.
 
-Repeat the process for any additional forests you want to deploy the agent to.
+![](images/ui-page-jitaccess-groupmapping.png)
 
-## Step 5: Deploy the Access Manager Agent
+Select the OU that contains the computers you want to create JIT groups for, and select a different OU where the JIT groups should be created. 
+
+> It is recommended that the JIT group OU be dedicated to Access Manager JIT groups only. If the OU contains other groups, and the `delete groups in this OU that do not have matching computers` option is selected. Those other groups will be deleted by Access Manager.
+
+> **WARNING** Given that anyone with access to modify group membership in this OU can effectively become an admin of any computer managed by JIT, you must take care to secure the OU and ensure only Access Manager has access to the objects within it.
+
+Select a group name template, making sure to include the `{computerName}` variable. For each computer found in the specified OU, AMS will use this template to create the group. For a computer called `PC1`, a template of `JIT-{computerName}` will result in the group being called `JIT-PC1`. You'll need to use this name template name when creating the authorization rule that grants users access to these computers.
+
+Once you have saved the mapping, use the `Delegate permission` script on the Jit Access page to ensure AMS can manage group objects in the specified container.
+
+Note, using AMS specifically to create JIT groups is not required for JIT to work. If you have an existing group management tool you'd prefer to use, you can use that instead. Just ensure AMS has access to modify the group membership for those groups.
+
+## Step 3: Deploy the Access Manager Agent
+
+The Access Manager agent is used to manage the membership of the local administrators group. It makes sure that the corresponding JIT group is always a member of the local administrators group, and optionally can make sure all other members, besides the built-in administrator are removed from the group.
 
 Download the Access Manager Agent and deploy it to the computers in your environment. The agent requires .NET Framework 4.7.2 or higher to be installed on the machine in advance of the agent being installed.
 
-## Step 6: Configure the Access Manager Agent group policy
+## Step 4: Configure the Access Manager Agent group policy
 
 When you install the Access Manager Agent on a computer, the group policy ADMX files get automatically installed. However, if you are using a central policy store, you'll need to manually copy the ADMX and ADML files to the store.
 
@@ -71,41 +88,38 @@ Edit the `Enable the Lithnet Access Manager Agent` policy, and specify how frequ
 
 ![](images/group-policy-agent-enable.png)
 
-Open the `Administrator Password` folder, and enable the policy `Manage the local administrator password`
+Open the `Just-in-time` folder, and enable the policy `Add JIT group to the local administrator group`
 
-![](images/group-policy-adminpassword.png)
+![](images/group-policy-jit-addjitgroup.png)
 
-![](images/group-policy-adminpassword-manage.png)
+Enter the templated name of the JIT group.
 
-Set the maximum age of the password, the password length, and the character types to use in the password. 
+Once you are ready to enforce JIT, you can enable the policy `Restrict the membership of the local administrators group`. 
 
-Optionally, you can specify to store the password in plain-text in the Microsoft LAPS attribute (`ms-Mcs-AdmPwd`). This is useful if you are performing a phased rollout of the Access Manager Agent, and need to maintain compatibility with the Microsoft LAPS client.
+![](images/group-policy-jit-restrict.png)
 
-If you want to enable keeping a record of previous local admin passwords, then enable the `Enable password history` policy item, and specify the number of days that you want to keep previous passwords for.
+This will ensure that only the built-in administrator, the JIT group, and any members specified in this policy are in the local administrators group.
 
-![](images/group-policy-adminpassword-history.png)
+It is recommended that you only turn this on after appropriate testing, and once all existing administrators have been granted access through an AMS authorization rule.
 
-## Step 7: Assign access
+If you have additional users or groups that should also be in the local administrators group, then you can add those to the list. Remember, in order to prevent lateral movement with administrator rights, no accounts should have permanent administrative rights. Use this feature temporarily, to assist in an orderly transition to removing permanent admin rights, or in very limited circumstances.
+
+> Note, Make sure that any Windows `Restricted groups` policies are disabled, otherwise AMA and the restricted groups policy extension will reverse each other's changes each time they run.
+
+## Step 5: Assign access
 Once the agent is deployed, and the policy configured, you can now configure access to individual users and groups using the AMS configuration tool.
 
-From the `Authorization` page, select `Add...` to create a new target. Select the OU you delegated permissions to, and provide a friendly description for this rule. This will appear in audit logs if a user is granted access. 
+From the `Authorization` page, select `Add...` to create a new target. Select the OU containing the computers enabled for JIT, and provide a friendly description for this rule. This will appear in audit logs if a user is granted access. 
 
-![](images/ui-page-authz-lapstarget.png)
+![](images/ui-page-authz-jit-target.png)
 
- Select `Edit Permissions...` to open the ACL editor. Assign the appropriate users and groups permission to read the local admin password, and optionally, the local admin password history.
+ Select `Edit Permissions...` to open the ACL editor. Assign the appropriate users and groups permission to allow JIT access.
 
-![](images/ui-page-authz-editsecurity-laps.png)
+![](images/ui-page-authz-editsecurity-jit.png)
 
-You can optionally choose to expire the local admin password a period of time after it has been accessed. This will cause the Access Manager Agent to generate a new password _after_ its next check-in time. The frequency of the check in is determined by the group policy 
+You must provide the group name or template in the `Just-in-time access settings` area, as well as the length of time until the access is expired.  
 
-If you'd like to be notified when someone accesses a LAPS password, select the  notification channels you'd like to send to for success and failure events.
+If you'd like to be notified when someone requests JIT access, select the  notification channels you'd like to send to for success and failure events.
 
-## Step 8: Validate access
-Log in to the access manager web app as an authorized user, and request access to the password for a computer. If you have performed the steps correctly, you should be able to see the machines local admin password.
-
-## Troubleshooting
-
-### The AMS web app says "The computer does not have a local admin password"
-As a domain admin, check to see if the computer has a value in the `lithnetAdminPassword` attribute, using `Active Directory Users and Computers`. If the attribute is not empty, check the permissions to the AMS service account were delegated correctly.
-
-If the attribute is empty, then check the `Lithnet Access Manager` event log on the computer itself for indications as to why the agent could not set the password.
+## Step 6: Validate access
+Log in to the access manager web app as an authorized user, and request JIT access to a computer. If you have performed the steps correctly, you should be able to log into the server with local administrator rights.

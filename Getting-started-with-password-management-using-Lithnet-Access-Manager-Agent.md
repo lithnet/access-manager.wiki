@@ -20,13 +20,7 @@ From the `Active Directory` tab in the configuration tool, select a forest, and 
 
 Once the schema is deployed, click the `refresh schema` button to check and validate that the schema has been deployed.
 
-## Step 2: Configure domain groups
-
-From the `Active Directory` tab, check that the AMS service account is a member of the `Windows Authorization Access Group` and `Access Control Assistance Operators` built-in groups within each domain. This is required for the AMS service account to be able to calculate access permissions for users and computers within these domains.
-
-You may need to restart the service to pick up the new group membership in the local domain.
-
-## Step 3: Delegate Access Manager Agent permissions
+## Step 2: Delegate Access Manager Agent permissions
 ![](images/ui-page-localadminpasswords.png)
 
 From the `Local admin passwords` page, click on `Delegate Lithnet AMA Permissions` to see a pre-built script for delegating the appropriate permissions. Simply change the `ou` variable to the full DN on of the container than contains the computers you want to be able to access with AMS.
@@ -35,18 +29,20 @@ Copy this script, and run it with an account that has either domain admin rights
 
 This script will grant permission for computer objects to update their own `lithnetAdminPassword` attributes, as well as grant the service account permission to read these attributes.
 
-## Step 4: Configure encryption
+## Step 3: Configure encryption
 On the `Local admin passwords` page, select a forest from the drop down list in the `encryption` section, and select `Generate new...` to create a new encryption certificate. This will generate a certificate for this forest, storing the private key in the 'personal' certificate store of the service. Click `Publish...` to generate a deployment script that will publish this certificate in the directory. Run the script as a domain admin of the root domain in the forest.
 
 Click on `View Certificate` and export a backup of the certificate and store it somewhere very safe. This certificate can decrypt all passwords in this forest, so it is important that you keep it secure and have a backup. There is no way to decrypt the local admin passwords if you loose this certificate.  
 
 Repeat the process for any additional forests you want to deploy the agent to.
 
-## Step 5: Deploy the Access Manager Agent
+## Step 4: Deploy the Access Manager Agent
 
 Download the Access Manager Agent and deploy it to the computers in your environment. The agent requires .NET Framework 4.7.2 or higher to be installed on the machine in advance of the agent being installed.
 
-## Step 6: Configure the Access Manager Agent group policy
+If you have the Microsoft LAPS agent deployed, you must either disable it with group policy, or uninstall it from the machine. The Access Manager Agent will not take over management of the local administrator password while Microsoft LAPS is active.
+
+## Step 5: Configure the Access Manager Agent group policy
 
 When you install the Access Manager Agent on a computer, the group policy ADMX files get automatically installed. However, if you are using a central policy store, you'll need to manually copy the ADMX and ADML files to the store.
 
@@ -85,7 +81,7 @@ If you want to enable keeping a record of previous local admin passwords, then e
 
 ![](images/group-policy-adminpassword-history.png)
 
-## Step 7: Assign access
+## Step 6: Assign access
 Once the agent is deployed, and the policy configured, you can now configure access to individual users and groups using the AMS configuration tool.
 
 From the `Authorization` page, select `Add...` to create a new target. Select the OU you delegated permissions to, and provide a friendly description for this rule. This will appear in audit logs if a user is granted access. 
@@ -100,7 +96,7 @@ You can optionally choose to expire the local admin password a period of time af
 
 If you'd like to be notified when someone accesses a LAPS password, select the  notification channels you'd like to send to for success and failure events.
 
-## Step 8: Validate access
+## Step 7: Validate access
 Log in to the access manager web app as an authorized user, and request access to the password for a computer. If you have performed the steps correctly, you should be able to see the machines local admin password.
 
 ## Troubleshooting

@@ -62,7 +62,6 @@ if ($kdsCreated)
 else
 {
     Write-Host "The service account has been created." -ForegroundColor Yellow
-
 }
 ```
 
