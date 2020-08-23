@@ -22,7 +22,7 @@ Determine the host name you will use to access AMS, and request an SSL certifica
 
 ## Step 4: Configure the web host
 Run the Access Manager Service configuration tool. You'll be prompted to set up the web host.
-
+TODO: Updated screen shots
 ![](images/ui-page-webhosting.png)
 
 Click the `Select from store...` button and select the certificate you installed in  step 2.

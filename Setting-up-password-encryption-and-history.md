@@ -48,14 +48,14 @@ When you install the Access Manager Agent on a computer, the group policy ADMX f
 
 The following files need to be copied
 
-`C:\Windows\PolicyDefinitions\lithnet.admx`
-`C:\Windows\PolicyDefinitions\lithnet.accessmanager.agent.admx`
-`C:\Windows\PolicyDefinitions\lithnet.accessmanager.agent.jit.admx`
-`C:\Windows\PolicyDefinitions\lithnet.accessmanager.agent.password.admx`
-`C:\Windows\PolicyDefinitions\en-US\lithnet.adml`
-`C:\Windows\PolicyDefinitions\en-US\lithnet.accessmanager.agent.adml`
-`C:\Windows\PolicyDefinitions\en-US\lithnet.accessmanager.agent.jit.adml`
-`C:\Windows\PolicyDefinitions\en-US\lithnet.accessmanager.agent.password.adml`
+- `C:\Windows\PolicyDefinitions\lithnet.admx`
+- `C:\Windows\PolicyDefinitions\lithnet.accessmanager.agent.admx`
+- `C:\Windows\PolicyDefinitions\lithnet.accessmanager.agent.jit.admx`
+- `C:\Windows\PolicyDefinitions\lithnet.accessmanager.agent.password.admx`
+- `C:\Windows\PolicyDefinitions\en-US\lithnet.adml`
+- `C:\Windows\PolicyDefinitions\en-US\lithnet.accessmanager.agent.adml`
+- `C:\Windows\PolicyDefinitions\en-US\lithnet.accessmanager.agent.jit.adml`
+- `C:\Windows\PolicyDefinitions\en-US\lithnet.accessmanager.agent.password.adml`
 
 The central policy store is located at `\\<domain>\sysvol\<domain>\Policies\PolicyDefinitions`
 
@@ -98,10 +98,3 @@ If you'd like to be notified when someone accesses a LAPS password, select the  
 
 ## Step 7: Validate access
 Log in to the access manager web app as an authorized user, and request access to the password for a computer. If you have performed the steps correctly, you should be able to see the machines local admin password.
-
-## Troubleshooting
-
-### The AMS web app says "The computer does not have a local admin password"
-As a domain admin, check to see if the computer has a value in the `lithnetAdminPassword` attribute, using `Active Directory Users and Computers`. If the attribute is not empty, check the permissions to the AMS service account were delegated correctly.
-
-If the attribute is empty, then check the `Lithnet Access Manager` event log on the computer itself for indications as to why the agent could not set the password.

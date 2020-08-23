@@ -10,9 +10,7 @@ The second component is an optional agent, called the Access Manager Agent (AMA)
 This document will guide you through the process for configuring Lithnet Access Manager, and the features you want to use in your environment.
 
 # Installation
-The first task is to install the AMS application.
-
-Follow the guide for the installation process and prerequisites.
+You'll need to first install and configure the Access Manager Service application. 
 
 [[Installing the Access Manager Service]]
 
