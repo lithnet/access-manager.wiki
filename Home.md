@@ -21,7 +21,7 @@ We recommend you have a look at our other product [Lithnet Password Protection f
 ### Web-based access to local admin passwords
 Access Manager provides a simple web-based and mobile-friendly interface for accessing local admin passwords. There's no need for admins to install custom software, or have access to AD administrative tools to access LAPS passwords. 
 
-![](images/web-request-laps.gif?s=100)
+<img src="images/web-request-laps.gif" Width=400/>
 
 Administrators also have the option of forcing an expiry time when a password is accessed. This ensures that the password is rotated after use.
 
@@ -32,17 +32,17 @@ Whether you use Microsoft LAPS, or the Lithnet Access Manager agent, the user ex
 ### Access historical local admin passwords
 Deploy the Lithnet Access Manager Agent to your fleet, and upgrade to encrypted local admin passwords, and gain the benefit of having previous local admin passwords stored in the directory as well. No more issues getting locked out of computers when they are restored from backup or reverted from a snapshot.
 
-![](images/web-request-laps-history.gif?s=100)
+<img src="images/web-request-laps-history.gif" Width=400/>
 
 ### Just-in-time administrative access to computers
 Using the same web interface, users can request that their account be added to a group that is a member of the local administrators group of the computer. This access temporary and automatically removed after the allowed time period. Access Manager makes use of the Active Directory time-based membership feature in Windows Server 2016 and later domain functional levels, or time-based (dynamic) objects in earlier versions of AD.
 
-![](images/web-request-jit.gif)
+<img src="images/web-request-jit.gif" Width=400/>
 
 ### Easy access to BitLocker recovery passwords
 Authorized users can also request access to the BitLocker recovery passwords for a computer through the same easy-to-use web interface.
 
-![](images/web-request-bitlocker.gif)
+<img src="images/web-request-bitlocker.gif" Width=400/>
 
 ### Audit success and failure event logs
 All success and failure events are logged to the Windows event log and a file. Optionally, you can send audit events via email, webhooks, and even PowerShell.
