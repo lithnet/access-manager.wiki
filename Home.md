@@ -21,20 +21,28 @@ We recommend you have a look at our other product [Lithnet Password Protection f
 ### Web-based access to local admin passwords
 Access Manager provides a simple web-based and mobile-friendly interface for accessing local admin passwords. There's no need for admins to install custom software, or have access to AD administrative tools to access LAPS passwords. 
 
-![](images/web-request-access.png?s=100)
+![](images/web-request-laps.gif?s=100)
 
 Administrators also have the option of forcing an expiry time when a password is accessed. This ensures that the password is rotated after use.
-
-![](images/web-response-password.png)
 
 We use LAPS passwords ourselves, so we know they can be painful at times. We try to take way as much of that pain as possible. From using fonts where you can actually see the difference between an lower-case L and a capital I, to showing a break down of the password using the NATO phonetic alphabet to make it easy to read it out to someone. Ever find yourself needing ot type a LAPS password into a Windows logon screen? Have access manager read the password to you while you type!
  
 Whether you use Microsoft LAPS, or the Lithnet Access Manager agent, the user experience is the same.
 
+### Access historical local admin passwords
+Deploy the Lithnet Access Manager Agent to your fleet, and upgrade to encrypted local admin passwords, and gain the benefit of having previous local admin passwords stored in the directory as well. No more issues getting locked out of computers when they are restored from backup or reverted from a snapshot.
+
+![](images/web-request-laps-history.gif?s=100)
+
 ### Just-in-time administrative access to computers
 Using the same web interface, users can request that their account be added to a group that is a member of the local administrators group of the computer. This access temporary and automatically removed after the allowed time period. Access Manager makes use of the Active Directory time-based membership feature in Windows Server 2016 and later domain functional levels, or time-based (dynamic) objects in earlier versions of AD.
 
-![](images/web-request-access-type-jit.png)
+![](images/web-request-jit.gif)
+
+### Easy access to BitLocker recovery passwords
+Authorized users can also request access to the BitLocker recovery passwords for a computer through the same easy-to-use web interface.
+
+![](images/web-request-bitlocker.gif)
 
 ### Audit success and failure event logs
 All success and failure events are logged to the Windows event log and a file. Optionally, you can send audit events via email, webhooks, and even PowerShell.
