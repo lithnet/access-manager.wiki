@@ -47,7 +47,6 @@ Select one of the following authentication options
 - Basic: Uses basic authentication (username/password) - Not recommended
 - NTLM: Use NTLM authentication only
 - Negotiate: Use kerberos if possible, otherwise fall back to NTLM
-- Kerberos : Use Kerberos only.
 
 ## Sign-in restrictions
 Specify the users and groups that should be allowed to log into this service, or leave the field blank to allow anyone who successfully authenticates to login

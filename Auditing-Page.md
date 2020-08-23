@@ -33,7 +33,7 @@ A HTML file used as a template for a successful access request
 #### Audit failure content template
 A HTML file used as a template for a failed access request
 
-AMS comes with a sample success and failure HTML template that you can customize to suit your requirements. See the page on [audit attributes](audit-attributes) for a list of the fields that are valid to use inside the email template.
+AMS comes with a sample success and failure HTML template that you can customize to suit your requirements. See the page on [[audit variables]] for a list of the fields that are valid to use inside the email template.
 
 #### Recipients
 A list of email recipients that the audit notification should be sent to
@@ -67,3 +67,6 @@ Select the PowerShell script file to execute. You can select an existing file, c
 The global settings section defines which channels should be always notified of a success of failure event. This is in addition to any notification channels defined on a specific authorization target. 
 
 If you want to make sure a channel is notified on every success or failure, then add those channels to this list.
+
+# Template variables
+All notification channel types populate notification templates by replacing placeholder variables with data from the event. The [[audit variables]] page contains a full list of all valid variables that you can use throughout your templates and scripts.

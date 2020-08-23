@@ -1,9 +1,6 @@
 # Logs
 The first step of any troubleshooting endeavour is check in the Access Manager log files. These contain information about errors and other important events. 
 
-## Access Manager Agent
-The Access Manager Agent log files are located in `%ProgramFiles%\Lithnet\Access Manager Agent\Logs`
-
 ## Access Manager Service
 The Access Manager Service has two log files. 
 
@@ -13,15 +10,9 @@ The Access Manager Service has two log files.
 
 These logs are located in `%ProgramFiles%\Lithnet\Access Manager Service\Logs`
 
+## Access Manager Agent
+The Access Manager Agent log files are located in `%ProgramFiles%\Lithnet\Access Manager Agent\Logs`
+
 ## Configuration Tool
 The configuration UI also has a log file to keep track of any issues encountered in the tool itself. The log file is called `access-manager-ui.log` and is located in `%ProgramFiles%\Lithnet\Access Manager Service\Logs`
-
-# Troubleshooting guides
-We've created several troubleshooting guides to help you resolve any issues you may encounter
-
-- [Troubleshooting local admin password access]
-- [Troubleshooting BitLocker access]
-- [Troubleshooting JIT access]
-
-# General troubleshooting
 
