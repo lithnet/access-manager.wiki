@@ -50,13 +50,10 @@ To prevent mass enumeration of passwords, you can limit the number of passwords 
 The web app supports traditional integrated windows authentication, as well as external authentication providers such as [ADFS](https://github.com/lithnet/access-manager/wiki/Setting-up-authentication-with-ADFS) or 3rd party OpenID Connect providers such as [Azure AD](https://github.com/lithnet/access-manager/wiki/Setting-up-authentication-with-Azure-AD) and [Okta](https://github.com/lithnet/access-manager/wiki/Setting-up-authentication-with-Okta). Using an external authentication provider allows you the option of providing additional protections for the application such as multi-factor authentication.
 
 ## Guides
-*   [Installing the app](https://github.com/lithnet/access-manager/wiki/Installing-the-app)
-*   [Configuration settings](https://github.com/lithnet/access-manager/wiki/Configuration-settings)
-*   [Authentication options](https://github.com/lithnet/access-manager/wiki/Authentication-options)
-*   [Branding and customisation](https://github.com/lithnet/access-manager/wiki/Branding-and-customisation)
+*   [Getting started](https://github.com/lithnet/access-manager/wiki/Getting-Started)
 
 ## Download the app
-Download the [current release](https://github.com/lithnet/access-manager/releases/)
+Download the [current release](https://github.com/lithnet/access-manager/releases/latest)
 
 ## How can I contribute to the project?
 * Found an issue and want us to fix it? [Log it](https://github.com/lithnet/access-manager/issues)

@@ -56,7 +56,7 @@ In order to ensure that your service is not used inappropriately, you can place 
 ![](images/ui-page-ip-detection.png)
 If you put AMS behind a reverse proxy or load balancer, you'll need to configure IP address detection. This is to ensure that AMS logs the correct IP address in audit logs, and applies rate limiting correctly. 
 
-[[More information on IP address detection|IP Detection Page]]
+[[More information on IP address detection|IP Address Detection Page]]
 
 ## Step 10: Configure Active Directory permissions
 ![](images/ui-page-activedirectory.png)

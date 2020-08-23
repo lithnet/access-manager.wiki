@@ -19,7 +19,7 @@ When a user is granted JIT access to a computer, Access Manager creates a new, t
 
 `User (member of) -> Temporary dynamic group (member of) -> JIT group`
 
-If you are operating at this forest functional level, you must create an OU in your directory where AMS can create the dynamic group objects. From the [JIT Access Page](Jit-Access-Page), select your forest, click `Set Dynamic Group OU` button. Choose an OU in your directory. Once you have done that, use the `Delegate dynamic group permission` script to grant the AMS service account rights to create groups in this OU.
+If you are operating at this forest functional level, you must create an OU in your directory where AMS can create the dynamic group objects. From the [[JIT Access Page|Jit-Access-Page]], select your forest, click `Set Dynamic Group OU` button. Choose an OU in your directory. Once you have done that, use the `Delegate dynamic group permission` script to grant the AMS service account rights to create groups in this OU.
 
 ![](images/ui-page-jitaccess-jitmode.png)
 
@@ -41,7 +41,7 @@ Best practice for JIT is that each computer that you want to enable JIT for, has
 
 ![](images/ui-page-jitaccess-groupcreation.png)
 
-From the [Jit Access](Jit-Access-Page) page, you can enable automatic JIT group creation. Click `Add` to create a new mapping.
+From the [[Jit Access|Jit-Access-Page]] page, you can enable automatic JIT group creation. Click `Add` to create a new mapping.
 
 ![](images/ui-page-jitaccess-groupmapping.png)
 

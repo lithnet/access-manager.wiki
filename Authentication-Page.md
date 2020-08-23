@@ -4,14 +4,14 @@ The Access Manager web service allows you to choose one of several different typ
 Access Manager supports modern identity providers such as Azure AD and Okta out of the box.
 
 ## OpenID connect
-OpenID Connect is the preferred authentication provider. Coupled with a modern IDP like Azure AD or Okta, you can provide strong authentication to your application, backed up by multi-factor authentication. See the guides for setting up Access Manager to work with [Azure AD](Setting-up-authentication-with-Azure-AD) or [Okta](Setting-up-authentication-with-Okta).
+OpenID Connect is the preferred authentication provider. Coupled with a modern IDP like Azure AD or Okta, you can provide strong authentication to your application, backed up by multi-factor authentication. See the guides for setting up Access Manager to work with [[Azure AD|Setting-up-authentication-with-Azure-AD] or [[Okta|Setting-up-authentication-with-Okta]].
 
 Using OpenID Connect requires that your identity provider pass a `upn` claim containing the on-premises Active Directory UPN on your users.
 
 ![](images/ui-page-authentication-oidc.png)
 
 ## WS-Federation
-WS-Federation can be used to delegate the authentication process to an on-prem ADFS or similar product. Read the [setup guide](Setting-up-authentication-with-ADFS) for configuring Access Manager to work with ADFS.
+WS-Federation can be used to delegate the authentication process to an on-prem ADFS or similar product. Read the [[setup guide|Setting-up-authentication-with-ADFS]] for configuring Access Manager to work with ADFS.
 
 Using WS-Federation requires that your identity provider pass a `upn` claim containing the on-premises Active Directory UPN on your users.
 
@@ -38,7 +38,7 @@ Active Directory Enterprise CAs are automatically registered in the directory it
 This option allows you to import a specific certificate authority's certificate that must be present in the certificate chain for it to be accepted. This can be a subordinate CA, rather than a root certificate. You can add  multiple trusted issuers to this list, but only one of them needs to be present in the client's certificate chain.
 
 ## Integrated Windows Authentication
-The Integrated Windows Authentication (IWA) provider allows users to login with NTLM or Kerberos authentication. In order to use kerberos, the web site host name must be registered on the SPN of the computer object (not the service account). Eg if using a hostname of 'accessmanager.lithnet.io', you'll need to register the SPN `host/accessmanager.lithnet.io` or `http/accessmanager.lithnet.io`. If the host name matches the AD computer name, then no additional SPNs are required.
+The Integrated Windows Authentication (IWA) provider allows users to login with NTLM or Kerberos authentication. In order to use kerberos, the web site host name must be registered on the SPN of the computer object (not the service account). Eg if using a hostname of `accessmanager.lithnet.io`, you'll need to register the SPN `http/accessmanager.lithnet.io` or `host/accessmanager.lithnet.io`. If the host name matches the AD computer name, then no additional SPNs are required.
 
 ![](images/ui-page-authentication-iwa.png)
 

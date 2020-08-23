@@ -11,3 +11,4 @@ We recommend using a configuration management tool such as SCCM to deploy the ag
 2. Run the AMA installation package. Follow the prompts to install the application.
 
 ## Configure the agent via Group Policy
+TODO
