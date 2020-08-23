@@ -10,5 +10,6 @@
 * [[Setting up password encryption and history]]
 * [[Setting up JIT access]]
 #### Help
+* [[Frequently asked questions]]
 * [[Troubleshooting]]
 * [[Getting support]]
