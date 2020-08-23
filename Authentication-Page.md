@@ -4,7 +4,7 @@ The Access Manager web service allows you to choose one of several different typ
 Access Manager supports modern identity providers such as Azure AD and Okta out of the box.
 
 ## OpenID connect
-OpenID Connect is the preferred authentication provider. Coupled with a modern IDP like Azure AD or Okta, you can provide strong authentication to your application, backed up by multi-factor authentication. See the guides for setting up Access Manager to work with [[Azure AD|Setting-up-authentication-with-Azure-AD] or [[Okta|Setting-up-authentication-with-Okta]].
+OpenID Connect is the preferred authentication provider. Coupled with a modern IDP like Azure AD or Okta, you can provide strong authentication to your application, backed up by multi-factor authentication. See the guides for setting up Access Manager to work with [[Azure AD|Setting-up-authentication-with-Azure-AD]] or [[Okta|Setting-up-authentication-with-Okta]].
 
 Using OpenID Connect requires that your identity provider pass a `upn` claim containing the on-premises Active Directory UPN on your users.
 
