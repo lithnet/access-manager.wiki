@@ -79,7 +79,7 @@ AMS has a powerful auditing engine that allows you to receive notifications when
 
 Now that you have the core application set up, you can configure the Access Manager features you are interested in
 
-- [[Getting started with JIT]]
-- [[Getting started with password management using Microsoft LAPS]]
-- [[Getting started with password management using Lithnet Access Manager Agent]]
-- [[Getting started with BitLocker|BitLocker page]]
+- [[Setting up JIT access]]
+- [[Setting up Microsoft LAPS]]
+- [[Setting up password encryption and history]]
+- [[Setting up BitLocker access]]

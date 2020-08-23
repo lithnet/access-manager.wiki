@@ -30,7 +30,7 @@ Once you've installed AMS, you need to decide if you need to deploy the Microsof
 AMS is fully compatible with Microsoft LAPS, but the Access Manager Agent provides advanced functionality not available with the Microsoft LAPS agent. To learn more, read the guide on [[Choosing a local admin password strategy]]
 
 Once you've chosen the features to enable, following the instructions in the relevant getting started guides.
-- [[Getting started with password management using Microsoft LAPS]]
-- [[Getting started with password management using Lithnet Access Manager Agent]]
-- [[Getting started with JIT]]
-- [[Getting started with BitLocker]]
+- [[Setting up Microsoft LAPS]]
+- [[Setting up password encryption and history]]
+- [[Setting up JIT access]]
+- [[Setting up BitLocker access]]

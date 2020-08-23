@@ -27,6 +27,8 @@ function Get-AuthorizationResponse{
 		IsLocalAdminPasswordHistoryDenied = $false
 		IsJitAllowed = $false
 		IsJitDenied = $false
+		IsBitLockerAllowed = $false
+		IsBitLockerDenied = $false
 	}
 
 	# Return the authorization response to Access Manager to process
@@ -42,7 +44,7 @@ Be aware of performance when writing external authorization scripts. From the us
 Scripts that take longer than 30 seconds to complete will be terminated by Access Manager, and the user's authorization request will fail.
 
 ## $user object
-The user object is read only, but has the following properties you can access
+The user object has the following properties you can access
 
 ### MsDsPrincipalName
 The NT4-style name of the user (eg `DOMAIN\user`)
@@ -72,7 +74,7 @@ The user's given name
 The user's surname
 
 ## $computer object
-The computer object is read only, but has the following properties you can access
+The computer object has the following properties you can access
 
 ### MsDsPrincipalName
 The NT4-style name of the computer (eg `DOMAIN\PC1$`)

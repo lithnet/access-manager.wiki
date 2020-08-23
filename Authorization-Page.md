@@ -50,7 +50,7 @@ Select the group that grants the user administrative access to the target. You c
 
 For example, using a templated name of `{computerDomain}\JIT-{computerName}` will expand to `IDMDEV1\JIT-PC1` for a computer named `PC1` in the domain `IDMDEV1`.
 
-This functionality makes it very easy to ensure that each computer has an individual JIT group that provides access to only that computer. Use the same template in combination with the AMS feature to [automatically create JIT groups](Jit-Access-Page), and the Access Manager Agent JIT group policy to add the same group to the local admin group on each computer. See the [getting started with JIT](Getting-started-with-JIT) guide for more details.
+This functionality makes it very easy to ensure that each computer has an individual JIT group that provides access to only that computer. Use the same template in combination with the AMS feature to [automatically create JIT groups](Jit-Access-Page), and the Access Manager Agent JIT group policy to add the same group to the local admin group on each computer. See the [setting up JIT](Setting-up-JIT-Access) guide for more details.
 
 #### Expiry
 Set the duration of time after which the user will be removed from the JIT access group.
