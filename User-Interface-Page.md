@@ -13,6 +13,12 @@ You can replace the Lithnet Access Manager logo with your own company logo by pr
  - Optional: The user will see a field asking them to provide a reason for their access request. This is optional for them to fill out
  - Required: The user must provide a reason for their access request
 
+#### Policy message header 
+Used to optionally shows a custom heading on the access request page 
+
+#### Policy message content
+Used to optionally show a custom message on the access request page
+
 # Password phonetics
 #### Disable text-to-speech function
 The Access Manager web interface provides a text-to-speech function that will read out the value of the password in the NATO phonetic alphabet, where supported by the user's browser.
