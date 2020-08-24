@@ -20,14 +20,14 @@ If a deny ACL is encountered for a user, they will be denied access regardless o
 
 ### Access control
 ![](images/ui-page-authz-accesscontrol-acl.png)
-AMS allows you to determine who is authorized to access a target, and what they can access. You can do this through the built-in permission editor, or if you have complex authorization rules, you can use a PowerShell script to determine access.
+AMS allows you to determine who is authorized to access a target, and what they can access. You can do this through the built-in permission editor or if you have complex authorization rules, you can use a PowerShell script to determine access.
 
 #### In-Built permissions
- The first is the built-in permission editor. This where you define an ACL that determines who can access a computer and what type of access they can get.
+The first is the built-in permission editor. This is where you define an ACL that determines who can access a computer and what type of access they can get.
 
 ![](images/ui-page-authz-editsecurity-laps.png)
 
-Adds users and groups to this list and select the type of access they should be allowed or denied.
+Add users and groups to this list and select the type of access they should be allowed or denied.
 
 #### External script
 You can also use a PowerShell script to determine if a user should be allowed to access a computer. This allows you to call into an external system to make an authorization decision.
@@ -38,7 +38,7 @@ See the page on [Authorization scripts] for more information on the script forma
 ![](images/ui-page-authz-laps-settings.png)
 If at least one of your ACLs allows access to the local admin passwords of the specified targets, then you'll have an option that allows you to choose to expire the local admin password after it has been accessed.
 
-This has the effect of setting the expiry date for the password in the directory to a new date based on the interval you specify. The password be rotated the next time the Microsoft LAPS or Lithnet Access Manager agents check in _after_ this new time. Note, that the Microsoft LAPS client checks the password at group policy refresh time (every ~90 minutes) and the Lithnet Access Manager agent by default, checks every 60 minutes, so rotations may be delayed by these intervals. 
+This has the effect of setting the expiry date for the password in the directory to a new date based on the interval you specify. The password be rotated the next time the Microsoft LAPS or Lithnet Access Manager agents check in _after_ this new time. Note, that the Microsoft LAPS client checks the password at group policy refresh time (every ~90 minutes) and the Lithnet Access Manager agent by default, checks every 60 minutes so rotations may be delayed by these intervals. 
 
 ### Just-in-time access settings
 ![](images/ui-page-authz-jit-settings.png)
@@ -57,5 +57,3 @@ Set the duration of time after which the user will be removed from the JIT acces
 
 #### Notifications
 Set the audit notification channels you want to be notified on success or failure events for this target. See the [[auditing|Auditing-Page]] help topic for information about creating notification channels. 
-
-

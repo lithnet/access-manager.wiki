@@ -14,7 +14,7 @@ The use of the Access Manager Agent requires schema extensions to be deployed to
 
 It will also add a new object class called `lithnetAccessManagerConfig` for storing the public key of the encryption certificate. The encryption certificate is always stored in the configuration context of the root domain at `CN=AccessManagerConfig,CN=Lithnet,CN=Services,CN=Configuration,DC=X`
 
-From the `Active Directory` tab in the configuration tool, select a forest, and click `Deploy schema` to open a schema deployment script, pre-configured for that forest. Copy this script and run it as a member of the `Schema admins` group. Repeat the process for any additional forests where you need to deploy the Access Manager Agent.
+From the `Active Directory` tab in the configuration tool, select a forest, and click `Deploy schema` to open a schema deployment script, pre-configured for that forest. Copy this script and run it as a member of the `Schema Admins` group. Repeat the process for any additional forests where you need to deploy the Access Manager Agent.
 
 ![](images/ui-page-activedirectory.png)
 
@@ -23,7 +23,7 @@ Once the schema is deployed, click the `refresh schema` button to check and vali
 ## Step 2: Delegate Access Manager Agent permissions
 ![](images/ui-page-localadminpasswords.png)
 
-From the `Local admin passwords` page, click on `Delegate Lithnet AMA Permissions` to see a pre-built script for delegating the appropriate permissions. Simply change the `ou` variable to the full DN on of the container than contains the computers you want to be able to access with AMS.
+From the `Local admin passwords` page, click on `Delegate Lithnet AMA Permissions` to see a pre-built script for delegating the appropriate permissions. Simply change the `ou` variable to the full DN of the container than contains the computers you want to be able to access with AMS.
 
 Copy this script, and run it with an account that has either domain admin rights, or delegated control of the specified container.
 
@@ -32,7 +32,7 @@ This script will grant permission for computer objects to update their own `lith
 ## Step 3: Configure encryption
 On the `Local admin passwords` page, select a forest from the drop down list in the `encryption` section, and select `Generate new...` to create a new encryption certificate. This will generate a certificate for this forest, storing the private key in the 'personal' certificate store of the service. Click `Publish...` to generate a deployment script that will publish this certificate in the directory. Run the script as a domain admin of the root domain in the forest.
 
-Click on `View Certificate` and export a backup of the certificate and store it somewhere very safe. This certificate can decrypt all passwords in this forest, so it is important that you keep it secure and have a backup. There is no way to decrypt the local admin passwords if you loose this certificate.  
+Click on `View Certificate` and export a backup of the certificate and store it somewhere very safe. This certificate can decrypt all passwords in this forest, so it is important that you keep it secure and have a backup. There is no way to decrypt the local admin passwords if you lose this certificate.  
 
 Repeat the process for any additional forests you want to deploy the agent to.
 
@@ -88,13 +88,13 @@ From the `Authorization` page, select `Add...` to create a new target. Select th
 
 ![](images/ui-page-authz-lapstarget.png)
 
- Select `Edit Permissions...` to open the ACL editor. Assign the appropriate users and groups permission to read the local admin password, and optionally, the local admin password history.
+Select `Edit Permissions...` to open the ACL editor. Assign the appropriate users and groups permission to read the local admin password, and optionally, the local admin password history.
 
 ![](images/ui-page-authz-editsecurity-laps.png)
 
 You can optionally choose to expire the local admin password a period of time after it has been accessed. This will cause the Access Manager Agent to generate a new password _after_ its next check-in time. The frequency of the check in is determined by the group policy 
 
-If you'd like to be notified when someone accesses a LAPS password, select the  notification channels you'd like to send to for success and failure events.
+If you'd like to be notified when someone accesses a LAPS password, select the notification channels you'd like to send to for success and failure events.
 
 ## Step 7: Validate access
 Log in to the access manager web app as an authorized user, and request access to the password for a computer. If you have performed the steps correctly, you should be able to see the machines local admin password.

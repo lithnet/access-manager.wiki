@@ -4,7 +4,7 @@ The first step of any troubleshooting endeavour is check in the Access Manager l
 ## Access Manager Service
 The Access Manager Service has two log files. 
 
-`access-manager-service.log` Contains events from the core access manage service, including diagnostic information on access requests and authorization results.
+`access-manager-service.log` Contains events from the core access manager service, including diagnostic information on access requests and authorization results.
 
 `access-manager-jitworker.log` Contains events from the JIT worker service, which is responsible for creating and deleting JIT groups for computer objects when this feature is enabled.
 

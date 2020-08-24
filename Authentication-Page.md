@@ -3,17 +3,17 @@ The Access Manager web service allows you to choose one of several different typ
 
 Access Manager supports modern identity providers such as Azure AD and Okta out of the box.
 
-## OpenID connect
+## OpenID Connect
 OpenID Connect is the preferred authentication provider. Coupled with a modern IDP like Azure AD or Okta, you can provide strong authentication to your application, backed up by multi-factor authentication. See the guides for setting up Access Manager to work with [[Azure AD|Setting-up-authentication-with-Azure-AD]] or [[Okta|Setting-up-authentication-with-Okta]].
 
-Using OpenID Connect requires that your identity provider pass a `upn` claim containing the on-premises Active Directory UPN on your users.
+Using OpenID Connect requires that your identity provider pass a `upn` claim containing the on-premises Active Directory UPN of your users.
 
 ![](images/ui-page-authentication-oidc.png)
 
 ## WS-Federation
 WS-Federation can be used to delegate the authentication process to an on-prem ADFS or similar product. Read the [[setup guide|Setting-up-authentication-with-ADFS]] for configuring Access Manager to work with ADFS.
 
-Using WS-Federation requires that your identity provider pass a `upn` claim containing the on-premises Active Directory UPN on your users.
+Using WS-Federation requires that your identity provider pass a `upn` claim containing the on-premises Active Directory UPN of your users.
 
 ## Smart-card or other certificate
 Certificate-based authentication is provided by Access Manager, with the optional support for requiring smart-card authentication.
@@ -26,7 +26,7 @@ Certificates must have a `Subject Alternative Name` that contains a `principal n
 Specify any custom EKUs that must be present in the certificate for the authentication to be successful.
 
 ### Certificate issuer validation
-You must select how you want to validate the certificate issuer. Note that not matter which validation option is selected, at a minimum all certificates must be validated up to a trusted CA on the machine that runs AMS.
+You must select how you want to validate the certificate issuer. Note that no matter which validation option is selected, at a minimum all certificates must be validated up to a trusted CA on the machine that runs AMS.
 
 #### Trust any certificate issuer trusted by this machine
 Use this option to only require that the certificate was issued by an issuer trusted by this machine. This option isn't recommended, as any CA could potentially issue a certificate that you may trust.
