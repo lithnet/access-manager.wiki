@@ -1,13 +1,13 @@
 The following guide will assist you in configuring your application to use Okta for authentication. 
 
 ## Configure a new application in Okta
-1. Log into to the Okta admin console with administrative credentials, select `Applications` then `Applications`
+1. Log into the Okta admin console with administrative credentials, select `Applications` then `Applications`
 2. Click `Add application`, then `Create new app`
 3. Select `Web` as the platform, and `Open ID Connect` as the sign on method
 3. Enter `Lithnet Access Manager` or another suitable application name and optionally provide a logo
 4. For the login redirect URI, enter the base URL where your Lithnet Access Manager app is hosted followed by `/auth/` (eg `https://accessmanager.lithnet.local/auth/`)
 5. On the general settings page, click `Edit`
-6. Select the `Implicit (Hybrid)` click box under `Client acting on behalf of user`, and ensure `Allow ID token with implicit grant type` is selected. Click `Save`.
+6. Select the `Implicit (Hybrid)` check box under `Client acting on behalf of user`, and ensure `Allow ID token with implicit grant type` is selected. Click `Save`.
 7. Set the logout URL to your base URL, and append `/Home/LogOut` to the end of it (eg `https://accessmanager.lithnet.local/Home/LogOut`)
 8. Copy the `client ID` value for use later. The client secret is not required.
 9. Assign the appropriate users to the app
