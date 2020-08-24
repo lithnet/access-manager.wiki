@@ -1,6 +1,6 @@
 # Prerequisites
-In order to install the Access Manager Service, the following prerequisites must be met
-1. Windows Server 2012 R2 or later server
+In order to install the Access Manager Service, the following prerequisites must be met;
+1. Windows Server 2012 R2 or later 
 2. [.NET Core Desktop Runtime](https://dotnet.microsoft.com/download/dotnet-core/current/runtime) 3.1.4 or later installed
 3. [ASP.NET Core Hosting Bundle](https://dotnet.microsoft.com/download/dotnet-core/current/runtime) 3.1.4 or later installed
 4. An SSL certificate for the AMS web site
@@ -8,35 +8,35 @@ In order to install the Access Manager Service, the following prerequisites must
 ## Step 1: Create a service account
 The Access Manger Service needs to run under the context of a domain user account. We strongly recommend using a group-managed service account for this purpose. We've created a [[guide for setting up a GMSA|Creating-a-service-account-for-the-Access-Manager-Service]] which includes a script to get you up and running quickly.
 
-Do not grant any specific rights to this account, and must certainly don't add it to super-privileged groups like Domain Administrators. As you go through the setup process, you'll be given scripts to delegate permissions specific to the functionality you want to enable.
+Do not grant any specific permissions to this account and most certainly don't add it to super-privileged groups like Domain Administrators. As you go through the setup process, you'll be given scripts to delegate permissions specific to the functionality you want to enable.
 
 ## Step 2: Prepare an SSL certificate
-Determine the host name you will use to access AMS, and request an SSL certificate from your certificate provider. Install the certificate in the 'personal' store of the local computer.
+Determine the host name you will use to access AMS and request an SSL certificate from your certificate provider. Install the certificate in the 'personal' store of the local computer.
 
-## Step 3: Download an install the AMS service
+## Step 3: Download and install the AMS service
 1. Download the latest version from the [releases](https://github.com/lithnet/access-manager/releases/latest) page.
 
-2. Download and install the [.NET Core Desktop runtime and the ASP.NET Core hosting bundle](https://dotnet.microsoft.com/download/dotnet-core/current/runtime), or if your server has internet access, you can let the installer download and install these for you
+2. Download and install the [.NET Core Desktop runtime and the ASP.NET Core hosting bundle](https://dotnet.microsoft.com/download/dotnet-core/current/runtime), or if your server has internet access you can let the installer download and install these for you
 
-3. Run the AMS installation package. Follow the prompts to install the application, and provide the service account created in step 1 when prompted.
+3. Run the AMS installation package. Follow the prompts to install the application and provide the service account created in step 1 when prompted.
 
 ## Step 4: Configure the web host
 Run the Access Manager Service configuration tool. You'll be prompted to set up the web host.
 
 ![](images/ui-page-webhosting-notconfigured.png)
 
-Click the `Select from store...` button and select the certificate you installed in  step 2.
+Click the `Select from store...` button and select the certificate you installed in step 2.
 
 Validate that the ports are correct, and click `File`, then `Save`.
 
 [[More information on configuring the web host|Web Hosting Page]]
 
 ## Step 5: Configure your authentication provider
-AMS supports several different authentication providers. Read the guide on [[configuring authentication|Authentication Page]] and choose an authentication provider. We strongly recommend using a modern authentication provider that uses OpenID connect and can enforce multi-factor authentication.
+AMS supports several different authentication providers. Read the guide on [[configuring authentication|Authentication Page]] and choose an authentication provider. We strongly recommend using a modern authentication provider that uses OpenID Connect and can enforce multi-factor authentication.
 
 ## Step 6: Configure the Web User Interface
 ![](images/ui-page-userinterface.png)
-Configure the user interface as per your organizations requirements. You can customize the name of the application, provide your own logo, and even provide some custom policy text for the access request page.
+Configure the user interface as per your organization's requirements. You can customize the name of the application, provide your own logo and even provide some custom policy text for the access request page.
 
 [[More information on user interface settings|User Interface Page]]
 
@@ -65,7 +65,7 @@ From the `Active Directory` tab, check that the AMS service account is a member 
 
 You will need to restart the service to pick up the new group membership in the local domain.
 
-Don't worry about the schema section at this stage, if you need to deploy any schema changes, the appropriate feature guide will direct you to do so.
+Don't worry about the schema section at this stage, if you need to deploy any schema changes the appropriate feature guide will direct you to do so.
 
 [[More information on configuring Active Directory|Active Directory Page]]
 
@@ -77,7 +77,7 @@ AMS has a powerful auditing engine that allows you to receive notifications when
 
 ## Step 12: Configure support for local admin password, just in time access, and Bitlocker
 
-Now that you have the core application set up, you can configure the Access Manager features you are interested in
+Now that you have the core application set up, you can configure the Access Manager features you are interested in;
 
 - [[Setting up JIT access]]
 - [[Setting up Microsoft LAPS]]
