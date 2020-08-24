@@ -1,7 +1,7 @@
 Access Manager always logs events to the Windows event log, but you can also have it deliver notifications via email, web hooks, or even PowerShell.
 
 # Notification Channels
-Access Manager uses the concept of a notification channel to define what event information should be sent to where, and how it should be delivered. Notification channels are attached to authorization targets and are send when access to a computer is granted or denied.
+Access Manager uses the concept of a notification channel to define what event information should be sent to where, and how it should be delivered. Notification channels are attached to authorization targets and are sent when access to a computer is granted or denied.
 
 ![](images/ui-page-auditing-smtp.png)
 
@@ -9,7 +9,7 @@ Access Manager uses the concept of a notification channel to define what event i
 
 **Webhooks** are a convenient way to send notifications to 3rd party systems. Using a simple JSON payload, you're able to push audit information to systems that support webhooks such as Microsoft Teams and Slack.
 
-Finally, **PowerShell** can be used to perform custom audit actions and send to any system you can connect to from PowerShell.
+Finally, **PowerShell** can be used to perform custom audit actions and send notifications to any system you can connect to from PowerShell.
 
 ## Common notification channel settings
 The following settings apply to all channel types
@@ -46,7 +46,7 @@ A list of email recipients that the audit notification should be sent to
 This is the webhook URL provided by the target application. 
 
 #### HTTP Method
-Specifies the type of HTTP request to make. This will almost always be `POST`, but in the event that your web hook target requires another value, you can specify that here.
+Specifies the type of HTTP request to make. This will almost always be `POST`, but in the event that your web hook target requires another value you can specify that here.
 
 #### Content-Type header
 Specifies the `Content-Type` header used in the HTTP request. This will almost always be `application/json` for a JSON payload. If your web hook target requires a different value, then specify that here.
@@ -64,7 +64,7 @@ A file containing the payload to send to the webhook for a failed access request
 Select the PowerShell script file to execute. You can select an existing file, create a new file from the built-in template, or open the specified file in the default PowerShell script editor (usually PowerShell ISE)
 
 # Global settings
-The global settings section defines which channels should be always notified of a success of failure event. This is in addition to any notification channels defined on a specific authorization target. 
+The global settings section defines which channels should be always notified of a success or failure event. This is in addition to any notification channels defined on a specific authorization target. 
 
 If you want to make sure a channel is notified on every success or failure, then add those channels to this list.
 
