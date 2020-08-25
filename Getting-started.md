@@ -25,7 +25,9 @@ Once you've installed AMS, you need to decide if you need to deploy the Microsof
 | Grant just-in-time admin access to computers | ❌ | ✔ |
 | Access BitLocker recovery passwords | ❌ | ❌ |
 
-AMS is fully compatible with Microsoft LAPS, but the Access Manager Agent provides advanced functionality not available with the Microsoft LAPS agent. To learn more, read the guide on [[Choosing a local admin password strategy]]
+AMS is fully compatible with Microsoft LAPS, but the Access Manager Agent provides advanced functionality not available with the Microsoft LAPS agent. To learn more, read the guide on [[Choosing a local admin password strategy]]. 
+
+Note, that if the Microsoft LAPS agent is installed and enabled on a machine, the Lithnet LAPS agent will not take over password management. Either the Microsoft LAPS agent needs to be disabled by group policy, or uninstalled.
 
 Once you've chosen the features to enable, follow the instructions in the relevant getting started guides.
 - [[Setting up Microsoft LAPS]]
