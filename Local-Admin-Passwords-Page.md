@@ -48,6 +48,6 @@ It is imperative that you have a safe and secure backup of your encryption keys.
 
 ![](images/ui-page-localadminpasswords-certificate-details.png)
 
-See the guide on [restoring an encryption certificate from backup] for details on how to restore an existing key from a backup.
+See the guide on [[restoring an encryption certificate from backup|Backup and restore]] for details on how to restore an existing key from a backup.
 
-If you've lost the private key, you can force the agents to set new passwords and encrypt them with a new key by reading the [forcing agents to rotate their password] guide. Unfortunately, there is no way to recover the encrypted password history.
+If you've lost the private key, you can force the agents to set new passwords and encrypt them with a new key by reading the [[recovering from a lost encryption certificate]]] guide. Unfortunately, there is no way to recover the encrypted password history.
