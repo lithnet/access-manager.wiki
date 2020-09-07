@@ -54,9 +54,6 @@ The objectGUID of the computer in Active Directory
 ### {computer.Sid}
 The SID of the computer in Active Directory
 
-### {computer.LapsExpiryDate}
-The current expiry date of the local admin password
-
 ### {request.ComputerName}
 The exact string provided by the user in the computer name field of the access request
 
@@ -71,6 +68,9 @@ The ID of the rule that granted access to the user
 
 ### {AuthzResult.ExpireAfter}
 The duration of time that access was allowed for. For JIT, this is the duration of allowed time specified in the matching access rule. For LAPS, this is the amount of time until the LAPS password expires, if configured to do so in the access rule.
+
+### {AuthzResult.AccessExpiryDate}
+The specific date and time that the JIT access expires, or the date and time that the LAPS password is set to rotate.
 
 ### {AuthzResult.ResponseCode}
 A response code that represents the result of the authorization decision. 
