@@ -69,6 +69,9 @@ The friendly description of the rule that granted access to the user
 ### {AuthzResult.MatchedRule}
 The ID of the rule that granted access to the user
 
+### {AuthzResult.ExpireAfter}
+The duration of time that access was allowed for. For JIT, this is the duration of allowed time specified in the matching access rule. For LAPS, this is the amount of time until the LAPS password expires, if configured to do so in the access rule.
+
 ### {AuthzResult.ResponseCode}
 A response code that represents the result of the authorization decision. 
 Valid values are;
