@@ -18,7 +18,9 @@ Using WS-Federation requires that your identity provider pass a `upn` claim cont
 ## Smart-card or other certificate
 Certificate-based authentication is provided by Access Manager, with the optional support for requiring smart-card authentication.
 
-Certificates must have a `Subject Alternative Name` that contains a `principal name` attribute, which specifies the user's UPN as found in Active Directory. 
+Certificates must contain a `principal name` attribute in their `Subject Alternative Names` which specifies the user's UPN as found in Active Directory.
+
+Limited support is available for use of [[altSecurityIdentities|Enabling AltSecurityIdentities]] in cases where certificates are used without a UPN, however these are not supported outside the forest where AMS is located.
 
 ![](images/ui-page-authentication-smartcard.png)
 
