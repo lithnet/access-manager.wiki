@@ -71,7 +71,7 @@ Click the `Add` button, and the group, using the `%computername% variable, speci
 
 ![](images/group-policy-local-users-and-groups-add-member.png)
 
-Add the built-in admin account, but creating a new member entry for `Administrator`.
+Add the built-in admin account, by creating a new member entry for `Administrator`.
 
 ![](images/group-policy-local-users-and-groups-complete.png)
 
