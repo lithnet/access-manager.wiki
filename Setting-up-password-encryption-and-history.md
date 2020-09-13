@@ -50,11 +50,9 @@ The following files need to be copied
 
 - `C:\Windows\PolicyDefinitions\lithnet.admx`
 - `C:\Windows\PolicyDefinitions\lithnet.accessmanager.agent.admx`
-- `C:\Windows\PolicyDefinitions\lithnet.accessmanager.agent.jit.admx`
 - `C:\Windows\PolicyDefinitions\lithnet.accessmanager.agent.password.admx`
 - `C:\Windows\PolicyDefinitions\en-US\lithnet.adml`
 - `C:\Windows\PolicyDefinitions\en-US\lithnet.accessmanager.agent.adml`
-- `C:\Windows\PolicyDefinitions\en-US\lithnet.accessmanager.agent.jit.adml`
 - `C:\Windows\PolicyDefinitions\en-US\lithnet.accessmanager.agent.password.adml`
 
 The central policy store is located at `\\<domain>\sysvol\<domain>\Policies\PolicyDefinitions`

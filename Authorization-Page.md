@@ -43,6 +43,7 @@ This has the effect of setting the expiry date for the password in the directory
 ### Just-in-time access settings
 ![](images/ui-page-authz-jit-settings.png)
 If at least one of your ACLs allows JIT access to computers matching in the target, then you'll need to specify the JIT group and expiry settings.
+
 #### JIT group
 Select the group that grants the user administrative access to the target. You can select a specific group from the directory, or provide a templated name that will be built at authorization time. You can use the following placeholders in the name, which will be substituted with the details from the computer the user was granted access to.
 - `{computerName}`
@@ -50,7 +51,7 @@ Select the group that grants the user administrative access to the target. You c
 
 For example, using a templated name of `{computerDomain}\JIT-{computerName}` will expand to `IDMDEV1\JIT-PC1` for a computer named `PC1` in the domain `IDMDEV1`.
 
-This functionality makes it very easy to ensure that each computer has an individual JIT group that provides access to only that computer. Use the same template in combination with the AMS feature to automatically create JIT groups, and the Access Manager Agent JIT group policy to add the same group to the local admin group on each computer. See the [[setting up JIT|Setting up JIT Access]] guide for more details.
+This functionality makes it very easy to ensure that each computer has an individual JIT group that provides access to only that computer. Use the same template in combination with the AMS feature to automatically create JIT groups, and use group policy preferences to add that group to the local admin group on each computer. See the [[setting up JIT|Setting up JIT Access]] guide for more details.
 
 #### Expiry
 Set the duration of time after which the user will be removed from the JIT access group.

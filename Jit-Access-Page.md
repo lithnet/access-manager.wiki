@@ -9,7 +9,7 @@ The JIT model used by Lithnet Access Manager involves 3 processes.
 
 The first process can be manged by AMS. It can be configured to automatically create groups for all computers in an OU. 
 
-The second process can be managed by the Lithnet Access Manager Agent. When the agent is installed on a computer it can be configured to find a group in the directory based on a specific name, and add it to the local administrators group of the computer. This takes care of the second process.
+The second process is managed by group policy preferences. GPP is configured to add the JIT group to the local administrators group of the computer.
 
 Finally, the AMS service through its access request and authorization process, can add members to a group for a limited period of time.
 

@@ -57,57 +57,34 @@ Once you have saved the mapping, use the `Delegate permission` script on the JIT
 
 Note, using AMS specifically to create JIT groups is not required for JIT to work. If you have an existing group management tool you'd prefer to use, you can use that instead. Just ensure AMS has access to modify the group membership for those groups.
 
-## Step 3: Deploy the Access Manager Agent
+## Step 3: Add the JIT group via group policy
 
-The Access Manager agent is used to manage the membership of the local administrators group. It makes sure that the corresponding JIT group is always a member of the local administrators group, and optionally can make sure all other members besides the built-in administrator are removed from the group.
+Using the group policy editor, create a new group policy object and link it to the OU containing your computer objects. Open the policy and navigate to `Computer Configuration`, `Preferences`, `Control Panel Settings`, `Local Users and Groups`.
 
-Download the Access Manager Agent and deploy it to the computers in your environment. The agent requires .NET Framework 4.7.2 or higher to be installed on the machine in advance of the agent being installed.
+![](images/group-policy-local-users-and-groups.png)
 
-## Step 4: Configure the Access Manager Agent group policy
+Right click the `Local users and groups` node, and select `New`, `Local group`. Click the drop down arrow on the `Group name` field, and select `Administrators (built-in)`. 
 
-When you install the Access Manager Agent on a computer, the group policy ADMX files get automatically installed. However, if you are using a central policy store, you'll need to manually copy the ADMX and ADML files to the store.
+![](images/group-policy-local-users-and-groups-new-group.png)
 
-The following files need to be copied
+Click the `Add` button, and the group, using the `%computername% variable, specify the templated name of the group set in step 2.
 
-- `C:\Windows\PolicyDefinitions\lithnet.admx`
-- `C:\Windows\PolicyDefinitions\lithnet.accessmanager.agent.admx`
-- `C:\Windows\PolicyDefinitions\lithnet.accessmanager.agent.jit.admx`
-- `C:\Windows\PolicyDefinitions\lithnet.accessmanager.agent.password.admx`
-- `C:\Windows\PolicyDefinitions\en-US\lithnet.adml`
-- `C:\Windows\PolicyDefinitions\en-US\lithnet.accessmanager.agent.adml`
-- `C:\Windows\PolicyDefinitions\en-US\lithnet.accessmanager.agent.jit.adml`
-- `C:\Windows\PolicyDefinitions\en-US\lithnet.accessmanager.agent.password.adml`
+![](images/group-policy-local-users-and-groups-add-member.png)
 
-The central policy store is located at `\\<domain>\sysvol\<domain>\Policies\PolicyDefinitions`
+Add the built-in admin account, but creating a new member entry for `Administrator`.
 
-Using the group policy editor, create a new group policy object and link it to the OU containing your computer objects. Open the policy and navigate to `Administrative Templates`, `Lithnet`, `Access Manager Agent`.
+![](images/group-policy-local-users-and-groups-complete.png)
 
-![](images/group-policy-agent.png)
-
-Edit the `Enable the Lithnet Access Manager Agent` policy and specify how frequently the agent should run.
-
-![](images/group-policy-agent-enable.png)
-
-Open the `Just-in-time` folder, and enable the policy `Add JIT group to the local administrator group`
-
-![](images/group-policy-jit-addjitgroup.png)
-
-Enter the templated name of the JIT group.
-
-Once you are ready to enforce JIT, you can enable the policy `Restrict the membership of the local administrators group`. 
-
-![](images/group-policy-jit-restrict.png)
-
-This will ensure that only the built-in administrator, the JIT group and any members specified in this policy are in the local administrators group.
+If you are ready to enforce JIT access, select the `Delete all member users` tick box, as well as the `Delete all member groups`. This will ensure that only the built-in administrator, the JIT group and any members specified in this policy are in the local administrators group.
 
 It is recommended that you only turn this on after appropriate testing, and once all existing administrators have been granted access through an AMS authorization rule.
 
 If you have additional users or groups that should also be in the local administrators group, then you can add those to the list. Remember, in order to prevent lateral movement with administrator rights, no accounts should have permanent administrative rights. Use this feature temporarily, to assist in an orderly transition to removing permanent admin rights, or in very limited circumstances.
 
-> Note, make sure that any Windows `Restricted groups` policies are disabled, otherwise AMA and the restricted groups policy extension will reverse each other's changes each time they run.
+> Note, if you are currently using the older Windows `Restricted groups` policies, you'll need to convert that membership to use the new group-policy preferences style. The restricted groups policy does not allow use of the `%computername%` variable. The functionality provided by restricted groups is available in group policy preferences.
 
-## Step 5: Assign access
-Once the agent is deployed, and the policy configured you can now configure access to individual users and groups using the AMS configuration tool.
+## Step 4: Assign access
+Once the policy configured you can now configure access to individual users and groups using the AMS configuration tool.
 
 From the `Authorization` page, select `Add...` to create a new target. Select the OU containing the computers enabled for JIT and provide a friendly description for this rule. This will appear in audit logs if a user is granted access. 
 
@@ -121,5 +98,5 @@ You must provide the group name or template in the `Just-in-time access settings
 
 If you'd like to be notified when someone requests JIT access, select the notification channels you'd like to send to for success and failure events.
 
-## Step 6: Validate access
+## Step 5: Validate access
 Log in to the access manager web app as an authorized user, and request JIT access to a computer. If you have performed the steps correctly, you should be able to log into the server with local administrator rights.

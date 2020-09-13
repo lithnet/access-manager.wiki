@@ -2,11 +2,8 @@
 The Lithnet Access Manager Agent is only required if you have one of the following requirements
 1. You want your local admin passwords encrypted in the directory
 2. You want to store previous local admin passwords in the directory
-3. You want to automatically add a JIT access group based on the name of the computer to the local administrators group
 
 If you want to use the Access Manager web app to access Microsoft LAPS passwords you do not need to use the Access Manager Agent.
-
-If you want to use the JIT feature of AMS, and you have another mechanism of adding the JIT access group to the local administrators group of the computer, you do not need to use the Access Manager Agent.
 
 Read our guide on [[Choosing a local admin password strategy]] to learn more about the differences between using the Microsoft LAPS agent and the Lithnet Access Manager Agent.
 

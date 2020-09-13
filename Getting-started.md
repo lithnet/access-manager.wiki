@@ -22,7 +22,7 @@ Once you've installed AMS, you need to decide if you need to deploy the Microsof
 | Access Microsoft LAPS passwords | ✔ | ❌ |
 | Encrypt local admin passwords in the directory | ❌ | ✔ |
 | Store a history of previous local admin passwords in the directory | ❌ | ✔ |
-| Grant just-in-time admin access to computers | ❌ | ✔ |
+| Grant just-in-time admin access to computers | ❌ | ❌ |
 | Access BitLocker recovery passwords | ❌ | ❌ |
 
 AMS is fully compatible with Microsoft LAPS, but the Access Manager Agent provides advanced functionality not available with the Microsoft LAPS agent. To learn more, read the guide on [[Choosing a local admin password strategy]]. 

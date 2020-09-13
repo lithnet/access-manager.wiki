@@ -11,4 +11,4 @@ We recommend using a configuration management tool such as SCCM to deploy the ag
 2. Run the AMA installation package. Follow the prompts to install the application.
 
 ## Configure the agent via Group Policy
-The Access Manager agent doesn't do anything until it's configured via a group policy. You'll be using the Access Manager Agent if you are either setting up [[[password encryption and history|Setting up password encryption and history]] or [[setting up JIT access]]. Follow those guides for the correct process of setting up the relevant group policy settings.
+The Access Manager agent doesn't do anything until it's configured via a group policy. Follow the [[[password encryption and history setup guide|Setting up password encryption and history]] for the correct process of setting up the relevant group policy settings.
