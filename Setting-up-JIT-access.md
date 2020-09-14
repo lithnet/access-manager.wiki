@@ -67,7 +67,7 @@ Right click the `Local users and groups` node, and select `New`, `Local group`. 
 
 ![](images/group-policy-local-users-and-groups-new-group.png)
 
-Click the `Add` button, and the group, using the `%computername% variable, specify the templated name of the group set in step 2.
+Click the `Add` button, and the group, using the `%computername%` variable, specify the templated name of the group set in step 2.
 
 ![](images/group-policy-local-users-and-groups-add-member.png)
 
