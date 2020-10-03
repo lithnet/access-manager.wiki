@@ -9,7 +9,7 @@ Using the Lithnet Access Manager Configuration Tool, navigate to the `Authorizat
 Select the Lithnet LAPS web app import type, and click `Next`
 ![](images/ui-page-import-type-lapsweb.png)
 
-## Select the CSV file
+## Select the web.config file
 Specify the path to the web.config file, and check the box if you'd like to also import your email notification settings.
 ![](images/ui-page-import-lapsweb.png)
 
