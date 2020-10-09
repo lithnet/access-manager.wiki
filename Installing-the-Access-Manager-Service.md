@@ -32,7 +32,13 @@ Validate that the ports are correct, and click `File`, then `Save`.
 [[More information on configuring the web host|Web Hosting Page]]
 
 ## Step 5: Configure your authentication provider
-AMS supports several different authentication providers. Read the guide on [[configuring authentication|Authentication Page]] and choose an authentication provider. We strongly recommend using a modern authentication provider that uses OpenID Connect and can enforce multi-factor authentication.
+AMS supports several different authentication providers. Read the guide on [[configuring authentication|Authentication Page]] and choose an authentication provider. We strongly recommend using a modern authentication provider that supports strong authentication and can enforce multi-factor authentication. While integrated windows authentication is provided, we recommend you only use this for testing purposes.
+
+The following pages will guide you through the process of configuring the relevant authentication provider for use with Access Manager.
+
+* [[Setting up authentication with Azure AD]]
+* [[Setting up authentication with Okta]]
+* [[Setting up authentication with ADFS]]
 
 ## Step 6: Configure the Web User Interface
 ![](images/ui-page-userinterface.png)

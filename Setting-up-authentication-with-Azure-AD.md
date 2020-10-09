@@ -7,17 +7,19 @@ The following guide will assist you in configuring your application to use Azure
 5. In the `redirect URI` field, enter the base URL where your Access Manager web app is hosted followed by `/auth/` (eg `https://accessmanager.lithnet.local/auth/`)
 5. Take note of the `Application ID` value, this is our OpenID Connect client ID
 6. From the left-hand menu, click `Authentication` and then `Properties`. Set the Logout URL to be the same as your base URL, with `/Home/LogOut` appended to it. (eg `https://accessmanager.lithnet.local/Home/LogOut`)
-7. Under the `Implicit grant` heading, make sure `ID Token` is selected
-8. Save the settings
-9. From the `API permissions` page, use the `grant admin consent` if you want to prevent users from being prompted for their consent when logging into the app.
+7. Save the settings
+8. From the `API permissions` page, use the `grant admin consent` if you want to prevent users from being prompted for their consent when logging into the app.
+9. From the `Certificates and secrets` page, click `new client secret`, give your secret a name, and then take note of the value provided.
 
 ## Part 2: Configure Lithnet Access Manager
 1. Open the Lithnet Access Manager Service Configuration Tool
 2. Select the `Authentication` page
 3. Select `Open ID Connect` as the authentication provider
 4. Use the `application id` obtained from the Azure AD setup process as the `client ID` value
-5. No client secret is required
+5. Specify the `client secret` obtained from the Azure AD setup process.
 6. Set the authority as appropriate for your tenant eg for `lithnet.io` it would be `https://login.microsoftonline.com/lithnet.io`
+
+![](images/ui-page-authentication-oidc-azuread.png)
 
 ## Part 3: Enable multi-factor authentication
 For further security, you can set up a conditional access policy to require multi-factor authentication for the app
