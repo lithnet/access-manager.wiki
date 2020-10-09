@@ -10,7 +10,7 @@ The following guide will assist you in configuring your application to use Okta 
 6. Set the logout URL to your base URL, and append `/Home/LogOut` to the end of it (eg `https://accessmanager.lithnet.local/Home/LogOut`)
 7. Copy the `client ID` and `client secret` value for use later in the setup process
 8. Assign the appropriate users to the app
-9 Select `Directory` from the main menu bar, and select `Profile editor`. Find the `Lithnet Access Manager` app in the list, and click the `Profile` button
+9. Select `Directory` from the main menu bar, and select `Profile editor`. Find the `Lithnet Access Manager` app in the list, and click the `Profile` button
 10. Click `Add attribute` and create a new attribute called `upn`, of data type `string`. Select both the `attribute required` and `User personal` check boxes
 11. Click the `Map attributes` button. Find the UPN value, and map it to the okta attribute that contains the Active Directory UPN (eg aduser.userPrincipalName)
 
