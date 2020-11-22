@@ -96,4 +96,4 @@ Access Manager supports many different authentication mechanisms. Use a modern a
 
 
 
-> ^ Denotes features that are planned and coming soon
+***^ Denotes features that are planned and coming soon***

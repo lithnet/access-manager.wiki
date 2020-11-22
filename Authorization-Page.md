@@ -2,8 +2,17 @@
 ## Computer authorization rules
 Access to computers is provided through authorization rules. An authorization rule defines a target (either a computer, group of computers, or a container), who is allowed to access that target, and what access type they can obtain.
 
+You can add, edit and delete individual rules using the authorization rule editor.
+
+There are several other helpful tools on this page. 
+To determine the effective access a user has to a particular computer, use the [[Effective access|Effective access page]] tool.
+
+You can build your authorization rule set by [[importing authorization rules|Importing authorization rules]] from other sources where users already have permissions.
+
+The `Save permission report` tool allows you to export a list of all the principals that are granted access via the selected rules to a CSV file. Note, that any PowerShell based rules are not included in this report. 
+
 ## Authorization rule editor
-### Target
+### Rule settings
 
 ![](images/ui-page-authz-target-ou.png)
 
@@ -18,18 +27,24 @@ If a user matches more than one authorization rule, the first matched target acc
 
 If a deny ACL is encountered for a user, they will be denied access regardless of target order or type.
 
+You can disable an authorization rule by selecting the `disable rule` checkbox. You can also choose to expire the rule at a certain point, by checking the `expire rule` checkbox and selecting the date and time the rule should expire.
+
 ### Access control
 ![](images/ui-page-authz-accesscontrol-acl.png)
 AMS allows you to determine who is authorized to access a target, and what they can access. You can do this through the built-in permission editor or if you have complex authorization rules, you can use a PowerShell script to determine access.
 
-#### In-Built permissions
+#### Use in-built permissions
 The first is the built-in permission editor. This is where you define an ACL that determines who can access a computer and what type of access they can get.
 
 ![](images/ui-page-authz-editsecurity-laps.png)
 
 Add users and groups to this list and select the type of access they should be allowed or denied.
 
-#### External script
+> ![](images/badge-enterprise-edition-rocket.svg) Web-based access to local admin password history is an [[Enterprise edition feature|Access Manager Editions]]
+
+#### Use a PowerShell script
+> ![](images/badge-enterprise-edition-rocket.svg) PowerShell-based authorization scripts are an [[Enterprise edition feature|Access Manager Editions]]
+
 You can also use a PowerShell script to determine if a user should be allowed to access a computer. This allows you to call into an external system to make an authorization decision.
 
 See the page on [Authorization scripts] for more information on the script format.
