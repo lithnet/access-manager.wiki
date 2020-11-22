@@ -47,7 +47,7 @@ Add users and groups to this list and select the type of access they should be a
 
 You can also use a PowerShell script to determine if a user should be allowed to access a computer. This allows you to call into an external system to make an authorization decision.
 
-See the page on [Authorization scripts] for more information on the script format.
+See the page on [[Authorization scripts]] for more information on the script format.
 
 ### Local admin password settings
 ![](images/ui-page-authz-laps-settings.png)
