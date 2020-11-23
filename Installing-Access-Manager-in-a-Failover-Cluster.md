@@ -6,28 +6,32 @@ Installing Access Manager in a failover cluster requires the following;
 - You must meet the hardware and storage requirements for a [Microsoft failover cluster](https://docs.microsoft.com/en-us/windows-server/failover-clustering/clustering-requirements)
 - A shared disk available to all cluster nodes (Recommended minimum size is 50GB)
 - At least one Windows Server 2012 R2 domain controller in the domain where AMS will be installed
-- The [KDS root key](https://docs.microsoft.com/en-us/windows-server/security/group-managed-service-accounts/create-the-key-distribution-services-kds-root-key) in the domain must be configured
+- The [KDS root key](https://docs.microsoft.com/en-us/windows-server/security/group-managed-service-accounts/create-the-key-distribution-services-kds-root-key) in the domain must be enabled
 
 ## Installation procedure 
 ### 1. Install and configure the base cluster service
-Follow the steps outlined in [Microsoft documentation](https://docs.microsoft.com/en-us/windows-server/failover-clustering/create-failover-cluster) for creating a new failover cluster. Stop once you reach the section for `Creating clustered roles`
+Follow the steps outlined in [Microsoft documentation](https://docs.microsoft.com/en-us/windows-server/failover-clustering/create-failover-cluster) for creating a new failover cluster. Stop once you reach the section for `Creating clustered roles` and continue from this guide.
 
 ### 2. Configure the cluster quorum
 If you are setting up a cluster containing an even number of nodes, you must configure an appropriate [witness](https://docs.microsoft.com/en-us/windows-server/failover-clustering/manage-cluster-quorum) to ensure a cluster quorum.
 
 ### 3. Configure the AMS storage volume online
-- Open the `Disk Management` tool, and bring the AMS storage volume online. Initialize the disk, format it, and assign it a drive letter. (for the purposes of this guide, we will refer to the AMS storage volume as `S:`)
-- Open the `Failover Cluster Manager` tool, expand the cluster in the left hand side tree view, and select `Storage` followed by `Disks`.
+- Open the `Disk Management` tool, and bring the AMS storage volume online. Initialize the disk, format it, and assign it a drive letter (for the purposes of this guide, we will refer to the AMS storage volume as `S:`)
+- Open the `Failover Cluster Manager` tool, expand the cluster in the left hand side tree view, and select `Storage` followed by `Disks`
+
 ![](images/Cluster-1-Storage.png)
 - Select `Add Disk` from the right-hand actions menu, and add the appropriate disk to the cluster. 
+
 ![](images/Cluster-2-AddDisk.png)
 ![](images/Cluster-3-DiskAdded.png)
 
 ### 4. Install Access Manager
 - On the first node, run the Access Manager Service installer.
 - When prompted to provide the installation paths, set the log and config folders to be on the `S:` drive. Eg `S:\AMS\logs` and `S:\AMS\config`
+
 ![](images/Cluster-4-InstallerPaths.png)
 - We also recommend using a group-managed service account for AMS. You must use the same account on all cluster nodes.
+
 ![](images/Cluster-5-InstallerServiceAccount.png)
 - When the installer finishes, do not run the configuration utility when prompted.
 - Exit the installer and return to the `Failover Cluster Manager`
@@ -40,15 +44,20 @@ If you are setting up a cluster containing an even number of nodes, you must con
 - Once AMS has been installed on all nodes, open the `Failover Cluster Manager` and go to the `Roles` node of the cluster
 - Click `Configure rule...` from the actions pane
 - Select `Generic service` as the role type
+
 ![](images/Cluster-6-GenericService.png)
 - Select `Lithnet Access Manager Service` from the services list
+
 ![](images/Cluster-7-SelectService.png)
 - Provide an IP address and name for your client access point. This will be the name of the clustered service, and by default, forms the AD hostname of the cluster.
+
 ![](images/Cluster-8-SelectCap.png)
 - Select the storage volume that contains the AMS configuration
+
 ![](images/Cluster-9-SelectStorage.png)
 - Click `Add` on the `replicate registry settings` screen, and specify the following value `SOFTWARE\Lithnet\Access Manager Service\Parameters`
 - Complete the remaining steps of the wizard, and ensure the new role transitions to an 'online' state
+
 ![](images/Cluster-10-Online.png)
 
 ### 6. Configure AMS for high availability
