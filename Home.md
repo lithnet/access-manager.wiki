@@ -54,20 +54,19 @@ The webhook functionality makes it really easy to get alerts via Slack or Micros
 ### Modern authentication options
 The web app supports traditional integrated windows authentication, as well as external authentication providers such as [ADFS](https://github.com/lithnet/access-manager/wiki/Setting-up-authentication-with-ADFS) or 3rd party OpenID Connect providers such as [Azure AD](https://github.com/lithnet/access-manager/wiki/Setting-up-authentication-with-Azure-AD) and [Okta](https://github.com/lithnet/access-manager/wiki/Setting-up-authentication-with-Okta). Using an external authentication provider allows you the option of providing additional protections for the application such as multi-factor authentication.
 
+## Editions
+Access Manager comes in two editions. Standard edition is free for all organizations to use. It provides the core capability to defend against ransomware attacks, and comes with community support. Enterprise edition is our paid offering that includes additional features such as high availability, and comes with priority support. See our [comparison guide](https://github.com/lithnet/access-manager/wiki/Access-Manager-Editions) for more details.
+
 ## Guides
 *   [Getting started](https://github.com/lithnet/access-manager/wiki/Getting-Started)
 
 ## Download the app
+Access Manager is currently in release candidate phase. The final release is due in March/April 2021.
 Download the [current release](https://github.com/lithnet/access-manager/releases/latest)
 
 ## Help and support
 Please read our [getting support guide](https://github.com/lithnet/access-manager/wiki/Getting-support) if you need help or encounter a problem
 
-## How can I contribute to the project?
-* We welcome code contributions. If you have a bug fix or code contribution, then feel free to submit a pull request. 
-* Make a [donation](https://lithnet.io/donate) and help us cover our costs
-
 ## Keep up to date
-*   [Visit my blog](http://blog.lithnet.io)
-*   [Follow me on twitter](https://twitter.com/RyanLNewington)![](https://twitter.com/favicon.ico)
+*   [Visit our blog](http://blog.lithnet.io)
 *   [Follow us on twitter](https://twitter.com/lithnet_io)![](https://twitter.com/favicon.ico)
