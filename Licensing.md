@@ -1,9 +1,9 @@
 Lithnet Access Manager comes in [[two editions|Access Manager Editions]]. 
 
-Standard edition is the core product that is free for all organizations to use. It allows organizations to build in-depth defenses against lateral movement-based attacks.
+Standard edition is the core product that is free for all organizations to use. It allows organizations to build in-depth defenses against lateral movement-based attacks. Community support is available for standard edition users by logging an issue [via github](https://github.com/lithnet/access-manager/issues/new).
 
-Enterprise edition contains features and functionality that support more advanced scenarios.
+Enterprise edition contains features and functionality that support more advanced scenarios. Enterprise edition comes with dedicated support from Lithnet.
 
-While Access Manager is in the beta phase, Enterprise edition licenses are built-in to each release. These licenses are valid for 90 days from the date of the release. An updated version will be provided approximately once per month, extending the license automatically for a further 90 days.
+For a full list of feature differences between the two editions, please see our [[comparison guide|Access Manager Editions]].
 
-To discuss licensing or to obtain trial licenses, please email `support@lithnet.io`.
+If you'd like to enquire about support offerings, purchasing a license or to obtain a trial license, please email `support@lithnet.io`.
