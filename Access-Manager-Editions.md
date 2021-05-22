@@ -5,8 +5,12 @@ Access Manager Standard edition is our core offering, that contains all the feat
 
 Standard edition is completely free for any organization of any size to use.
 
+Support for Standard edition is provided by the Access Manager expert community here on GitHub.
+
 # Enterprise Edition
- Enterprise edition adds additional functionality, such as support for Microsoft Failover Clusters for high availability, as well as additional features like just-in-time access to any service you can manage with AD, or with a PowerShell script.
+Enterprise edition adds additional functionality, such as support for high availability and access to LAPS history.
+
+Enterprise edition includes support directly from Lithnet, via dedicated email and helpdesk system channels.
 
 See the [[licensing]] page for information on how to trial or purchase an Enterprise Edition license.
 
@@ -85,4 +89,4 @@ Access Manager supports many different authentication mechanisms. Use a modern a
 | Feature | Standard Edition | Enterprise Edition |
 | --- | :---: | :---: |
 | Community support via GitHub | x | x |
-| Priority support |  | x |
+| Dedicated support from Lithnet |  | x |
