@@ -4,8 +4,16 @@ Firstly, have a look at your [log files](https://github.com/lithnet/access-manag
 
 Search through these help pages, and read the [[Frequently asked questions]] to see if your issue has already been addressed. Search through the [existing issues](https://github.com/lithnet/access-manager/issues) to see if someone has had a similar problem to yours.
 
-If you're unable to find an answer to your problem, then we ask that you raise a new issue here on Github. This helps us keep track of requests and to triage problems appropriately.
+If you're unable to find an answer to your problem, you can get support using one of the methods below. Please describe the problem in as much detail as possible. If you can, provide screen shots of the issue. Ensure you have captured the [[log files|Troubleshooting]] from the time of the event. 
 
-Please describe the problem in as much detail as possible. If you can, provide screen shots of the issue. Ensure you have captured the [[log files|Troubleshooting]] from the time of the event. These logs may contain sensitive information about your environment, so don't upload them to the issue unless you are confident of their contents. If we need to see the log files, we will provide you an email address to send them to once your issue has been triaged.
+#### Standard edition users
+Support is provided by the Access Manager expert community here on GitHub. Simply raise a new issue using the link below. 
+
+Double check the contents of any log files before uploading, making sure to redact any sensitive information about your environment.
 
 [Create a new issue](https://github.com/lithnet/access-manager/issues/new)
+
+#### Enterprise edition users
+If you have an enterprise edition license, you have access to the dedicated support team at Lithnet. Please email the support team at [support@lithnet.io](mailto:support@lithnet.io) or log a ticket directly using your helpdesk login.
+
+
