@@ -12,11 +12,11 @@ Enterprise edition adds additional functionality, such as support for high avail
 
 Enterprise edition includes support directly from Lithnet, via dedicated email and helpdesk system channels.
 
-See the [[licensing]] page for information on how to trial or purchase an Enterprise Edition license.
+Read more about the specific benefits of [[Enterprise edition]].
 
-# Feature comparison
+# Full feature comparison
 
-## Web Interface features
+## Web interface features
 | Feature | Standard Edition | Enterprise Edition |
 | --- | :---: | :---: |
 | Access to local admin passwords | x | x |
@@ -88,5 +88,9 @@ Access Manager supports many different authentication mechanisms. Use a modern a
 ## Support
 | Feature | Standard Edition | Enterprise Edition |
 | --- | :---: | :---: |
-| Community support via GitHub | x | x |
-| Dedicated support from Lithnet |  | x |
+| Community support via public GitHub issue system | x |  |
+| Dedicated, private support from Lithnet staff |  | x |
+| Access to log, update, and manage issues via the Lithnet helpdesk system |  | x |
+| Log issues via email |  | x |
+
+
