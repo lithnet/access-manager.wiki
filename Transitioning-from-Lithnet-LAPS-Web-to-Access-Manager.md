@@ -10,7 +10,9 @@ We've added features like showing a phonetic breakdown of the password (great fo
 Our products have been first and foremost designed to enhance the experience of support staff in the field, and that experience continues with AMS.
 
 ### Administration and configuration experience
-One of the biggest benefits to LAPS web administrators is that the dreaded config file has now been replaced with an intuitive configuration user interface. All configuration is now done through the configuration tool.
+We've ditched the need for IIS completely, so AMS runs as a standalone service. Along with a single installer executable, this drastically reduces the complexity of the setup and upgrade process.
+
+One of the biggest benefits to LAPS web administrators is that the dreaded config file has now been replaced with an intuitive configuration user interface. All configuration is now done through the configuration tool. 
 
 <img src="images/ui-page-authz-lapstarget.png" Width="800"/>
 
@@ -36,7 +38,14 @@ See our [[comparison guide|Access Manager Editions]] for more information on the
 ### Migration
 Ready to get started?
 
-Download the latest edition of Access Manager from the [releases](https://github.com/lithnet/access-manager/releases/latest) page, then head on over to our migration guide to setup your environment and get up and running.
+1. First, download the latest edition of Access Manager from the [releases](https://github.com/lithnet/access-manager/releases/latest) page.
+2. We recommend starting with a new server to install AMS on. Otherwise, you may run into contention over the use of the web server ports between LAPS web and IIS and the new product. 
+3. [[Install the Access Manager Service|Installing the Access Manager Service]]. You'll need to re-setup some things like the authentication provider, email setup, and UI options.
+4. If you're using a new service account (we recommend you switch to using a group-managed service account), then you'll need to [[delegate permission to the new service account|Setting up Microsoft LAPS]].
+5. Finally, you can automatically import all your authorization rules directly from your LAPS web config file, using the [[import wizard|Importing rules from Lithnet Laps web app]]
+
+If you run into any issues, you can log an [issue here on GitHub](https://github.com/lithnet/access-manager/issues/new) for support
+
 
 
 
