@@ -14,6 +14,6 @@ Double check the contents of any log files before uploading, making sure to reda
 [Create a new issue](https://github.com/lithnet/access-manager/issues/new)
 
 #### Enterprise edition users
-If you have an enterprise edition license, you have access to the dedicated support team at Lithnet. Please email the support team at [support@lithnet.io](mailto:support@lithnet.io) or log a ticket directly using your helpdesk login.
+If you have an enterprise edition license, you have access to the dedicated support team at Lithnet. Please email the support team using the dedicated email address provided to you, or log a [ticket directly](https://lithnet.zendesk.com) to using your helpdesk login.
 
 
