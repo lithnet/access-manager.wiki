@@ -1,3 +1,6 @@
+#### Licensing
+* Learn about [[Enterprise Edition]]
+* [[Feature comparison|Access Manager Editions]]
 #### Planning
 * [[Choosing a local admin password strategy]]
 #### Getting started
