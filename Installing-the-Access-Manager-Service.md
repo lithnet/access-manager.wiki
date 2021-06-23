@@ -1,9 +1,15 @@
 # Prerequisites
 In order to install the Access Manager Service, the following prerequisites must be met;
 1. Windows Server 2012 R2 or later 
-2. [.NET Core Desktop Runtime](https://dotnet.microsoft.com/download/dotnet-core/current/runtime) 3.1.4 or later installed
-3. [ASP.NET Core Hosting Bundle](https://dotnet.microsoft.com/download/dotnet-core/current/runtime) 3.1.4 or later installed
-4. An SSL certificate for the AMS web site
+2. An SSL certificate for the AMS web site
+
+The following packages will be downloaded and installed by the setup program, however if there is not internet access available on the host, they willl need to be downloaded and installed manually.
+1. [.NET Core Desktop Runtime](https://dotnet.microsoft.com/download/dotnet-core/current/runtime) 3.1.4 or later installed
+2. [ASP.NET Core Hosting Bundle](https://dotnet.microsoft.com/download/dotnet-core/current/runtime) 3.1.4 or later installed
+3. SQL Server Express LocalDB 2017
+4. Visual C++ Redistribute for Visual Studio 2019
+5. PowerShell 5.0 or later (*not* PowerShell Core)
+
 
 ## Step 1: Create a service account
 The Access Manger Service needs to run under the context of a domain user account. We strongly recommend using a group-managed service account for this purpose. We've created a [[guide for setting up a GMSA|Creating-a-service-account-for-the-Access-Manager-Service]] which includes a script to get you up and running quickly.
