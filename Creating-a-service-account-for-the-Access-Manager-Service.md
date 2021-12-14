@@ -52,7 +52,7 @@ try
 } 
 catch 
 {
-    Write-Warning "Computer account $amsServerName doesn't exists. Terminating."
+    Write-Warning "Computer account $amsServerName doesn't exist. Error: $($_.Exception.Message) Terminating."
     return
 }
 
