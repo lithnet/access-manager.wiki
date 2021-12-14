@@ -35,7 +35,7 @@ We do take these recommendations seriously, and as such, the UI will alert you i
 # Set the following values as appropriate for your environment
 #-------------------------------------------------------------------------
 
-$amsServerName = "$(env.MachineName)" # Set this to the name of the server you are installing AMS on,
+$amsServerName = "$($env:ComputerName)" # Set this to the name of the server you are installing AMS on,
 $accountName = "svc-lithnetams"
 $description = "Service account for the Lithnet Access Manager Service"
 
