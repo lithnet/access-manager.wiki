@@ -7,7 +7,7 @@ The following guide will assist you in configuring your application to use Okta 
 4. Enter `Lithnet Access Manager` or another suitable application name and optionally provide a logo
 5. Ensure that `authorization code` is the selected grant type
 6. For the sign in redirect URI, enter the base URL where your Lithnet Access Manager app is hosted followed by `/auth/` (eg `https://accessmanager.lithnet.local/auth/`)
-7. Set the sign out redirect URL to your base URL, and append `/auth/logout` to the end of it (eg `https://accessmanager.lithnet.local/auth/logout`)
+7. Set the sign out redirect URI to your base URL, and append `/auth/logout` to the end of it (eg `https://accessmanager.lithnet.local/auth/logout`)
 8. Assign the appropriate users to the app and save the new app
 9. From the new app page, copy the `client ID` and `client secret` value for use later in the setup process
 10. Select `Directory` from the main menu bar, and select `Profile editor`. Find the `Lithnet Access Manager` app in the list, and click the `Profile` button
