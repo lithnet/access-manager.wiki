@@ -14,7 +14,7 @@ Modern authentication is a key feature of Access Manager, with support for OpenI
 
 Access Manager has one simple goal. To reduce the likelihood and impact of a wide-spread compromise in your environment by removing permanent administrative access to your workstations and servers. By making sure every computer has a unique local admin password (through the use of Microsoft LAPS or the Lithnet Access Manager Agent), and removing all other members of the built-in local _Administrators_ group, you can limit the ability for credential-stealing ransomware to move laterally across your environment. Access Manager makes it as seamless as possible for admins to access LAPS passwords, or grant themselves temporary just-in-time admin access. Access Manager isn’t a silver bullet guaranteed to protect you from this type of attack, but it forms a fundamental part of a defense-in-depth strategy against them.
 
-We recommend you have a look at our other product [Lithnet Password Protection for Active Directory](https://app.gitbook.com/o/vBowKyD3s68RayW1Slbx/s/Rx6UJbRvQ6gUvZ1vUvlK/), for a tool to help strengthen your environment against commodity password-based attacks.
+We recommend you have a look at our other product [Lithnet Password Protection for Active Directory](https://go.lithnet.io/fwlink/cqxsxiqm), for a tool to help strengthen your environment against commodity password-based attacks.
 
 ### Features
 
@@ -66,8 +66,8 @@ The webhook functionality makes it really easy to get alerts via Slack or Micros
 
 #### Modern authentication options
 
-The web app supports traditional integrated windows authentication, as well as external authentication providers such as [ADFS](configuration/setting-up-authentication/setting-up-authentication-with-adfs.md) or 3rd party OpenID Connect providers such as [Azure AD](configuration/setting-up-authentication/setting-up-authentication-with-azure-ad.md) and [Okta](configuration/setting-up-authentication/setting-up-authentication-with-okta.md). Using an external authentication provider allows you the option of providing additional protections for the application such as multifactor authentication.
+The web app supports traditional integrated windows authentication, as well as external authentication providers such as [ADFS](https://go.lithnet.io/fwlink/bnttkrpz) or 3rd party OpenID Connect providers such as [Azure AD](https://go.lithnet.io/fwlink/apauowjt) and [Okta](https://go.lithnet.io/fwlink/mbvwqmmy). Using an external authentication provider allows you the option of providing additional protections for the application such as multifactor authentication.
 
 ### Download the app
 
-[Download the app](installation/downloads.md)
+[Download the app](https://go.lithnet.io/fwlink/mdlbefww)
